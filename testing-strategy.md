@@ -148,7 +148,7 @@ Publish sanitized reports and bounded failure diagnostics within included storag
 
 Failed required tests block integration or release. Retain failure evidence when rerunning a flaky test; address the cause rather than treating repeated retries as a passing result. A missing required critical scenario remains unfinished work.
 
-GitHub rulesets currently require pull requests but have no required CI checks because workflows do not exist yet. Add the real job names to the rulesets as the suites become operational; this specification does not enable those checks by itself.
+The API and app `dev` rulesets require the operational CI jobs listed in the [Git workflow](./git-workflow.md#configured-github-rulesets). Add new job names to the rulesets as further suites become operational; this specification does not enable those checks by itself.
 
 ## Feature completion criteria
 

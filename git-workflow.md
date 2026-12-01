@@ -2,7 +2,7 @@
 
 Use Gitflow with `main` for releases and `dev` for integration and staging. Apply the same branch roles in the API, app, and documentation repositories. API and mobile versions are independent, with explicit compatibility checks between them.
 
-This document defines the agreed workflow. GitHub rulesets and the `dev` default branch are configured in all three repositories as described below. CI jobs and deployment automation remain project setup tasks. Existing bootstrap commits on `main` remain as the starting history.
+This document defines the agreed workflow. GitHub rulesets and the `dev` default branch are configured in all three repositories as described below. API and app CI jobs exist and are required on `dev`; staging API delivery from `dev` is automated, while release/production delivery and mobile distribution remain setup tasks. Existing bootstrap commits on `main` remain as the starting history.
 
 ## Branch roles
 
@@ -41,7 +41,14 @@ All four rulesets have an empty bypass list, so ordinary changes by administrato
 
 Each repository has one maintainer, so the required external approval count is currently zero. Pull requests remain mandatory, stale approvals are dismissed when new reviewable changes are pushed, and unresolved review conversations block integration. Increase the approval requirement when another reviewer is available.
 
-No CI workflows exist yet. Required status checks are therefore unset; add the real check names and require them to pass once each repository has working CI. Release candidate deployments and commit signing requirements can be configured when their supporting setup exists.
+Required status checks on `dev` (added on 1 December 2026, GitHub Actions app, non-strict):
+
+| Repository | Required checks |
+| --- | --- |
+| API | `Lint, typecheck, build, OpenAPI`, `Unit tests`, `Integration tests`, `HTTP E2E tests`, `Coverage gates`, `Format catalogue coverage` |
+| App | `Lint, typecheck, bundle`, `Unit tests`, `Integration tests`, `Coverage gates`, `Android E2E smoke` |
+
+`iOS E2E smoke` runs for native-configuration changes, on `dev` and on demand; it is not required because a path-filtered required check would leave other pull requests pending. The documentation repository has no CI yet. Checks on `main`, release candidate deployments and commit signing are configured when their supporting setup exists.
 
 The repository default branch is `dev`. Merge commits and squash merges are enabled, rebase merges are disabled, and branch rules narrow `main` to merge commits. This preserves ancestry when promoting and synchronizing releases. Automatic branch deletion on merge is disabled; remove completed feature, fix, release, and hotfix branches explicitly after verifying reintegration. Keep `main` and `dev` permanently.
 
