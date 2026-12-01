@@ -8,6 +8,8 @@ Deploy NestJS on Vercel and connect to Neon over TLS with a bounded connection p
 
 Use separate Vercel projects for staging and production, with separate Neon projects or equivalently isolated resources and credentials. Staging can use its own production deployment of `dev` to exercise scheduled jobs; preview deployments must not be assumed to run the production schedule. Gate production delivery from `main` on the release process and keep test notifications confined to test accounts. Verify current [scheduler behavior](https://vercel.com/docs/schedules/cron-jobs/manage-cron-jobs) during implementation.
 
+Provisioned on 1 December 2026 (free plans, no billing): Vercel projects `msp-api-staging` (production branch `dev`, public hostname `msp-api-staging.vercel.app`) and `msp-api-production` (production branch `main`), both `fra1` with previews disabled; Neon projects `msp-staging` and `msp-production` in `aws-eu-central-1` running PostgreSQL 18 with PostGIS 3.6. Local and CI databases use the same major versions. Runtime variables live in each Vercel project; direct migration URLs live in GitHub Environments and are used only by the manual migration workflow.
+
 Durable command, notification and scheduled-job execution is specified in [Delivery and recovery](./delivery-and-recovery.md). A failed compatibility or quota acceptance check blocks release within the zero budget. Provider registrations, policy publication and staging evidence are implementation tasks in the [roadmap](./development-roadmap.md).
 
 ## Free service baseline
