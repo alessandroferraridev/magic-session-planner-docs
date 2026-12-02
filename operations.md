@@ -10,6 +10,8 @@ Use separate Vercel projects for staging and production, with separate Neon proj
 
 Provisioned on 1 December 2026 (free plans, no billing): Vercel projects `msp-api-staging` (production branch `dev`, public hostname `msp-api-staging.vercel.app`) and `msp-api-production` (production branch `main`), both `fra1` with previews disabled; Neon projects `msp-staging` and `msp-production` in `aws-eu-central-1` running PostgreSQL 18 with PostGIS 3.6. Local and CI databases use the same major versions. Runtime variables live in each Vercel project; direct migration URLs live in GitHub Environments and are used only by the manual migration workflow.
 
+Geocoding configuration: the API reads `GEOAPIFY_API_KEY` (Geoapify Free, no billing method) from each Vercel project. Without a key the address lookup and venue saving answer `503 GEOCODING_UNAVAILABLE`; nothing falls back to a paid provider. Create the key in a free Geoapify account, restrict it to the API's server use, store it only as a Vercel environment variable (never in the repositories or the app) and redeploy. CI, HTTP E2E and the device E2E server use controlled fixture geocoders and never call Geoapify.
+
 Durable command, notification and scheduled-job execution is specified in [Delivery and recovery](./delivery-and-recovery.md). A failed compatibility or quota acceptance check blocks release within the zero budget. Provider registrations, policy publication and staging evidence are implementation tasks in the [roadmap](./development-roadmap.md).
 
 ## Free service baseline

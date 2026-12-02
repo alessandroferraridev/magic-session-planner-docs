@@ -22,7 +22,7 @@ Confirm you are 18 or older and accept the terms and community rules, then tap *
 
 ![Home](../images/03-home.png)
 
-The home screen greets you by your display name and leads to **Settings** and **Server status**. Creating, finding and joining game sessions will appear here in the next releases.
+The home screen greets you by your display name and leads to **Host a game**, **My hosted games**, **My venues**, **Settings** and **Server status**. Finding and joining other players' games will appear here in the next releases.
 
 ## 4. Settings
 
@@ -34,3 +34,34 @@ The home screen greets you by your display name and leads to **Settings** and **
 - **Sign out** ends the session on this device; **Sign out everywhere** ends it on every device.
 
 Signing in again with the same account brings back the same profile.
+
+## 5. Save a venue
+
+![Saving a venue](../images/06-venue.png)
+
+From **My venues**, type the address (street, number and city) and tap **Search address**, then choose the right result. Give the place a name, pick **Public place** or **Private home** and tap **Save venue**. The app shows the city the address belongs to.
+
+The exact address is private in both cases: only you see it, and later the players you approve. Everyone else sees the city only.
+
+## 6. Host a game
+
+![Choosing the format](../images/07-host-format.png)
+
+From **Host a game**:
+
+- choose the venue, a title, an optional description and the language of play;
+- set date, start time (local time of the venue) and duration;
+- set the **players in total**, counting everyone at the table. **I play too** is on by default and takes one of the seats: the screen shows how many seats remain open;
+- search the format (for example "commander") and choose it. The app asks only what that format needs, such as the Commander bracket, who brings the decks, proxies or packs per player, and checks that the number of players fits its tables.
+
+Tap **Create draft**. Formats that need a base format or modifiers are not offered yet.
+
+## 7. Your game
+
+![Draft with open seats](../images/08-draft.png)
+
+A new game is a **Draft**, visible only to you. A four-player table where you play shows **3 of 4 seats open**; tap **I will not play** to free your seat (4 open) or **I will play too** to take it back.
+
+![Published game](../images/09-published.png)
+
+Tap **Publish** to make it visible to others: they see the title, time, format and city, never the address. **Show exact address** reveals it to you. **Cancel game** cancels it. Your games are listed under **My hosted games**.
