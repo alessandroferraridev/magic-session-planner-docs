@@ -46,8 +46,8 @@ Provisioned Google OAuth clients (2 December 2026, Google Cloud project in Testi
 
 | Client | Type | Value / binding | Used by |
 | --- | --- | --- | --- |
-| Server | Web application (no redirect URIs) |  | API audience check (, set on ) and the app's  |
-| Android staging | Android | package , release certificate SHA-1  | Google Play services authorizes the signed APK; not referenced in code |
+| Server | Web application (no redirect URIs) | `634233870593-r93muhptrnrjuolfp2f2emt9g20fstpq.apps.googleusercontent.com` | API audience check (`GOOGLE_WEB_CLIENT_ID`, set on `msp-api-staging`) and the app's `webClientId` |
+| Android staging | Android | package `com.alessandroferraridev.magicsessionplanner.staging`, release certificate SHA-1 `6E:BF:A1:AF:A5:16:AB:FC:9B:7C:E4:BE:9B:D2:9A:4C:A4:77:03:18` | Google Play services authorizes the signed APK; not referenced in code |
 
 A production Android client (base package) and an iOS client are added when those builds are distributed. Testing status limits sign-in to listed test users (at most 100), which suits the invited pilot; production publishing status needs Google's review first.
 
