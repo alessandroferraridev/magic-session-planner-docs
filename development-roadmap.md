@@ -89,8 +89,10 @@ Depends on step 3 and the configured Geoapify Free adapter.
 - Measure geographic query plans with representative data and verify units and coordinate ordering.
 - Add real PostGIS city-search cases, HTTP E2E privacy assertions for all venue types, app integration state handling, and native location denial/retry coverage.
 - Include both interface locales, multiple hemispheres, high latitudes, and searches across the antimeridian in the relevant automated scenarios.
+- Introduce bottom tab navigation once discovery exists: Discover (default), My games, Host, Profile/settings. Secondary screens stay stacked with a back action; deep links and Maestro flows follow the new routes.
+- Bring every existing and new screen in line with the mobile UI/UX standards adopted for the app (design system in the app README): primary actions in the thumb zone (sticky bottom action on forms and detail screens), at most four type sizes and two weights, spacing on the 4/8-point grid with relationship-based gaps, 60/30/10 color use with strong colors reserved for meaning, native date/time pickers instead of typed date and time, selection over free text where options are known, a non-blank discovery screen (recent filters, suggestions), a status timeline for a game, a clear success moment after creating or publishing a game, and designed empty, loading, error and success states on every screen. Keep AA contrast, 48 dp targets, screen-reader names and status by text as well as color.
 
-**Complete when:** city-based nearby discovery works from the current device location, full and cancelled sessions are excluded, location failures provide recovery, and no exact location leaks through discovery or unapproved detail. Include same-city and large-city boundary cases.
+**Complete when:** the app uses tab navigation and passes the UI/UX standards review on every screen, and city-based nearby discovery works from the current device location, full and cancelled sessions are excluded, location failures provide recovery, and no exact location leaks through discovery or unapproved detail. Include same-city and large-city boundary cases.
 
 ## Step 5 Request and confirm seats
 
