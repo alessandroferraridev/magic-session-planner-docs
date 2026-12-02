@@ -30,7 +30,7 @@ Enabling Apple later requires, in order: the Apple Developer Program membership;
 
 | Concern | Accepted implementation |
 | --- | --- |
-| Google on Android | Local Expo module (`modules/google-credential-sign-in` in the app repository) over Android Credential Manager (`androidx.credentials` + `googleid`), "Sign in with Google" with the server client ID and the transaction nonce; returns only the ID token. Chosen on 2 December 2026 instead of `@react-native-google-signin/google-signin`: its free version relies on Google's deprecated legacy Android Sign-In SDK without nonce support, and its Credential Manager version is paid |
+| Google on Android | Local Expo module (`modules/google-credential-sign-in` in the app repository) over Android Credential Manager (`androidx.credentials` 1.6.0 + `googleid` 1.1.1, the newest release compatible with the Kotlin 2.2 toolchain of Expo SDK 58), "Sign in with Google" with the server client ID and the transaction nonce; returns only the ID token. Chosen on 2 December 2026 instead of `@react-native-google-signin/google-signin`: its free version relies on Google's deprecated legacy Android Sign-In SDK without nonce support, and its Credential Manager version is paid |
 | Google on iOS | Added with iOS distribution (Google Sign-In iOS SDK with nonce, server client ID and an iOS OAuth client); the app reports the platform as unsupported until then |
 | Apple on iOS | `expo-apple-authentication`, with a server-issued nonce and server-side token/code verification |
 | Apple on Android | Apple authorization-code browser flow opened with `expo-web-browser`; HTTPS `POST /v1/auth/apple/callback` on the stable API hostname, followed by a verified app return |
