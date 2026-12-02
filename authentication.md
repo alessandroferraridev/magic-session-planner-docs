@@ -42,6 +42,15 @@ Google requires native configuration/development builds; Apple's Expo SDK is iOS
 
 Register exact HTTPS callbacks on the assigned staging/production `vercel.app` hostnames; no purchased domain is assumed. Client IDs, Apple Team/Key IDs, signing fingerprints, credentials, and assigned hostnames are provisioning outputs, not product decisions. Registrations do not already exist. Google needs a Web client (server verification) and an Android client bound to the package name and the release signing certificate SHA-1 published in the app README. Verify each enabled provider on each distributed platform before completing auth; Apple verification happens when it is enabled.
 
+Provisioned Google OAuth clients (2 December 2026, Google Cloud project in Testing publishing status, test users added explicitly; client IDs are public identifiers, not secrets):
+
+| Client | Type | Value / binding | Used by |
+| --- | --- | --- | --- |
+| Server | Web application (no redirect URIs) |  | API audience check (, set on ) and the app's  |
+| Android staging | Android | package , release certificate SHA-1  | Google Play services authorizes the signed APK; not referenced in code |
+
+A production Android client (base package) and an iOS client are added when those builds are distributed. Testing status limits sign-in to listed test users (at most 100), which suits the invited pilot; production publishing status needs Google's review first.
+
 ## Transactions, callbacks, and abuse prevention
 
 Create a random single-use authentication transaction with a ten-minute lifetime, nonce, environment/provider allowlist, and app-generated challenge. Native exchanges/browser returns prove transaction ownership; an intercepted URL scheme alone cannot authenticate. Browser return carries only a one-time opaque completion code, valid 60 seconds and redeemable with the app-held verifier. Provider tokens and application refresh tokens never appear in URLs. Use the system browser and fixed allowlisted return routes.
