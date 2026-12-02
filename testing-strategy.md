@@ -103,7 +103,7 @@ Real social consent, push receipt delivery, actual pinned Workflow deployment, f
 
 Unit and integration suites control geocoding, push, and social issuer boundaries. API/full-system E2E run the real application, provider-token verification, and database; controlled issuer keys make credentials deterministic without disabling validation. The app has no local password or mailbox dependency.
 
-Controlled issuer tests do not verify real provider consent UI. Before release, smoke-test Google and Apple on the agreed platforms with dedicated accounts. Test native callbacks, browser return where needed, permission prompts, and profile creation on devices. Do not assume an iOS-only SDK supplies Android support.
+Controlled issuer tests do not verify real provider consent UI. Before release, smoke-test each enabled provider (currently Google) on each distributed platform (currently Android) with dedicated accounts; Apple joins when it is enabled. Test native callbacks, browser return where needed, permission prompts, and profile creation on devices. Do not assume an iOS-only SDK supplies Android support.
 
 Any test adapter must use explicit configuration, fail to activate in production, and never provide an auth bypass. Keep credentials outside the repository and redact provider tokens/codes, private addresses, and provider responses from reports and recordings.
 

@@ -14,7 +14,7 @@ Use a NestJS modular monolith backed by PostgreSQL with PostGIS, and a React Nat
 | API contract | @nestjs/swagger OpenAPI generation and Swagger UI | Interactive API documentation and generated mobile client types |
 | Database | PostgreSQL with PostGIS | Transactions, relational constraints, and geographic indexing |
 | Persistence | TypeORM migrations and parameterized PostGIS queries | Explicit schema changes and location search |
-| Authentication | Google and Apple only, with NestJS-owned application sessions | Explicit linking, immediate revocation, and native/browser flows as specified in the authentication document |
+| Authentication | Google and Apple only (Apple prepared, disabled by configuration), with NestJS-owned application sessions | Explicit linking, immediate revocation, and native/browser flows as specified in the authentication document |
 | API hosting | Vercel | NestJS runs as a request-based Vercel Function; scheduled work uses bounded invocations |
 | Managed database | Neon PostgreSQL with PostGIS | Separate production and staging resources and credentials |
 | Push delivery | Expo push service and expo-server-sdk | APNs/FCM transport with authoritative in-app notifications and bounded durable retries |

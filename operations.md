@@ -19,10 +19,11 @@ Durable command, notification and scheduled-job execution is specified in [Deliv
 | API | Vercel Hobby, personal/non-commercial use only; separate staging/production projects and supplied HTTPS hostnames |
 | Database | Neon Free PostgreSQL/PostGIS, separate staging/production projects; pooled application connection, direct controlled migrations and scale-to-zero |
 | Event execution | Vercel Workflow SDK with `@workflow/nest`, using included Hobby Workflows/Queues/Functions; no separate broker or notification polling |
-| Push | Expo push service with APNs/FCM credentials; best-effort delivery and an authoritative PostgreSQL inbox |
+| Push | Expo push service with FCM credentials (APNs when iOS distribution is funded); best-effort delivery and an authoritative PostgreSQL inbox |
 | Geocoding/maps | Geoapify Free for worldwide address/city resolution and tiles; MapLibre React Native with Geoapify `osm-bright` style and visible Geoapify/data-source attribution |
-| Authentication | Direct Google/Apple integrations and NestJS-owned sessions as specified in [Authentication](./authentication.md) |
-| Native builds/CI | Local Android builds and standard GitHub Actions Linux/macOS runners for public repos; signing on trusted release jobs only; no paid EAS or larger runners |
+| Authentication | Direct Google integration (Apple prepared, disabled) and NestJS-owned sessions as specified in [Authentication](./authentication.md) |
+| Native builds/CI | Standard GitHub Actions Linux/macOS runners for public repos; signing on trusted jobs only; no paid EAS or larger runners |
+| Distribution | Signed staging Android APK attached to the rolling `staging-latest` GitHub pre-release of the app repository (included storage); no store publication |
 | Backup/monitoring | Included Neon instant restore plus manual encrypted local exports; provider dashboards and redacted logs, no paid observability service |
 | Public information | Bilingual privacy/community/support and deletion-request information on the free docs GitHub Pages site; actual authenticated account deletion in-app |
 
@@ -36,7 +37,9 @@ Review dashboards weekly/before releases and daily during the pilot. Use include
 
 App map keys are public and limited to map usage/quota; private geocoding and privileged keys stay server-side. Explain that map providers receive viewport requests when authorized users open maps. No exact addresses in shared caches. Persist only needed canonical city/centroid and host-owned venue data under provider storage/attribution terms. Allow manual venue pin/address input, but require canonical city and IANA timezone before publishing; failed city resolution blocks publication until retry without adding manual discovery destinations.
 
-Store publication is the funded exception: [Apple Developer Program](https://developer.apple.com/programs/enroll/) and [Google Play registration](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en). No extra hardware or paid build plan is assumed.
+Store publication was the funded exception and is deferred (decision of 2 December 2026): no [Apple Developer Program](https://developer.apple.com/programs/enroll/) membership (USD 99/year) and no [Google Play registration](https://support.google.com/googleplay/android-developer/answer/6112435?hl=en) (USD 25 one-time) for now. Invited testers install the signed APK directly. Publishing on Google Play later needs only that registration; iOS distribution (TestFlight/App Store), APNs and Sign in with Apple need the Apple membership. No extra hardware or paid build plan is assumed.
+
+The Android release signing key (PKCS12, RSA 4096) is held by the maintainer outside the repositories with a password-manager backup and exists in CI only as `android-release` environment secrets of the app repository. Its certificate fingerprints are public in the app README. Losing it forces testers to uninstall before installing builds signed with a new key; a future Play listing can keep using it as the upload key.
 
 ## Moderation and support operations
 

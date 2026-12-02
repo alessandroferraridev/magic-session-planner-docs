@@ -28,6 +28,8 @@ Inspect query plans to confirm index use and avoid loading all sessions into mem
 
 ## Store review access
 
+Store publication is deferred (see [Operations](./operations.md#free-service-baseline)); this section applies once a store listing is funded. The signed-out demo remains part of the product scope regardless.
+
 The selected access path is a public, fully navigable signed-out demonstration included in the normal release build. Try demo uses the same screens/domain rules through an isolated local fixture adapter, with fictional host/player roles, session data and an explicitly simulated position. Provide bundled generated GeoJSON/map styling rather than provider tiles or a real home address. Simulate push callbacks and OAuth/link/deletion screens with clear demo labels; do not imply that simulated delivery verifies real APNs/FCM or provider consent. Normal production sign-in remains available and the real backend stays live for review. Demonstrate real catalogue recipes with synthetic data: Commander, team/limited, a custom historical declaration and device play. Mark a separate demo-only identity if needed for error fixtures; synthetic roles/credentials are never accepted by production.
 
 Demo adapter constraints:

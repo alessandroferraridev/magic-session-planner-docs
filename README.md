@@ -1,6 +1,6 @@
 # Magic session planner
 
-Development plan for a mobile app to organize in-person Magic: The Gathering sessions worldwide. The API uses NestJS; the iOS/Android app uses React Native with Expo.
+Development plan for a mobile app to organize in-person Magic: The Gathering sessions worldwide. The API uses NestJS; the iOS/Android app uses React Native with Expo. First distribution: a sideloaded Android APK with Google sign-in; Apple sign-in and store publication are deferred (2 December 2026).
 
 The repositories currently contain the development plan and bootstrap files. Application scaffolding, provider registrations, CI suites and deployment are implementation work in the roadmap. All-format hosting support is accepted, including official, community, historical, digital-at-a-physical-gathering and structured custom profiles. No product decision remains open.
 
@@ -12,7 +12,7 @@ Each document owns the rules for its topic. Other documents link to those rules 
 | --- | --- | --- |
 | Product | [Product scope](./product-scope.md) | Audience, hosting/joining, post-start leaving, blocking, deletion, demo experience and MVP acceptance |
 | Formats | [Formats and configuration](./formats.md) | Complete catalogue, rule revisions, preparation, teams/roles, custom formats and host fields |
-| Authentication | [Authentication](./authentication.md) | Google/Apple flows, onboarding, identity linking, tokens, callbacks and revocation |
+| Authentication | [Authentication](./authentication.md) | Google/Apple flows (Apple prepared, disabled), provider availability, onboarding, identity linking, tokens, callbacks and revocation |
 | Architecture | [Architecture](./architecture.md) | Stack, modules, repository boundaries, geographic search and localization design |
 | Data and contracts | [Data and API](./data-and-api.md) | Entities, endpoints, immediate safety transactions, numeric admission limits and seat allocation |
 | Notifications and jobs | [Delivery and recovery](./delivery-and-recovery.md) | Command outcomes/idempotency, snapshot/event ordering, push, lifecycle jobs and recovery without polling |
