@@ -13,8 +13,8 @@ Everyone who completes the required personal-profile onboarding can host. Venue 
 - A host approves seat requests. Pending requests do not reserve seats.
 - Anyone with a personal profile can host. Profiles represent individuals; store or organization accounts and business hosting features are outside scope.
 - At creation, the host chooses whether to play or only provide the table. Playing is selected by default. A playing host occupies one seat; a host who only provides the table occupies none. A four-player session therefore begins with three or four available seats respectively.
-- Authentication uses Google and Apple only. NestJS owns internal profiles and application sessions; there is no local username/password, email login, or local account-recovery system. Public display name is separate from provider identity.
-- The app targets iOS and Android through Expo.
+- Authentication uses Google and Apple only; Apple is implemented-ready but disabled until the Apple Developer Program is funded (see [Authentication](./authentication.md#provider-availability)). NestJS owns internal profiles and application sessions; there is no local username/password, email login, or local account-recovery system. Public display name is separate from provider identity.
+- The app targets iOS and Android through Expo. The first distribution is an Android APK installed directly by invited testers, without store publication; iOS keeps compiling and running its simulator tests until Apple distribution is funded.
 - Session hosting and discovery are available globally, without a launch-country or region restriction.
 - Nearby discovery uses the current device position. The discovery list and unapproved session detail expose only the city; an approved participant sees the exact location and map in session detail. Hosts can inspect their own exact locations.
 - In-app and push notifications are required in the MVP. Fetch once on app entry and update the UI from push payloads without timed polling or a new read for every notification.
@@ -134,7 +134,7 @@ Offer Try demo on the signed-out screen in both languages. A permanent Demo / fi
 - A player can discover a published session within a selected area, request a seat, and see its approval from a second account.
 - A host can publish and cancel a session, approve requests, and inspect the current confirmed player count.
 - Creating a four-player session with the default playing host leaves three available seats; choosing only to provide the table leaves four. The host can manage the session in both cases.
-- Google and Apple work on iOS/Android via the accepted native/browser flows, enforce 18+ onboarding, resolve returning users and safely link/unlink providers. Matching names/emails never grant another profile access; logout/deletion revoke access immediately.
+- The enabled providers (currently Google) work on the distributed platforms (currently Android) via the accepted native/browser flows, enforce 18+ onboarding, resolve returning users and safely link/unlink providers. Matching names/emails never grant another profile access; logout/deletion revoke access immediately.
 - A full, cancelled, completed, or already-started session cannot accept new participants.
 - Concurrent approvals for the final seat result in exactly one successful approval.
 - Location denial explains how to enable location and retry; nearby search never silently uses a default or manually selected destination.
@@ -144,4 +144,4 @@ Offer Try demo on the signed-out screen in both languages. A permanent Demo / fi
 - A host can change venue, format, time, and participation with confirmed players present; capacity stays valid and affected players receive an in-app notification with push delivery attempted.
 - In-app notifications survive push denial, duplicates, and transient delivery errors; push content does not disclose the session's exact location.
 - Critical flows and validation, provider-login, and session error states are available in English and Italian, with timezones preserved when changing language.
-- Automated unit, integration, and E2E suites cover the applicable critical scenarios in the testing strategy and pass for the release candidate, including Android and iOS app journeys. Recorded real-provider and device smoke checks complement those suites.
+- Automated unit, integration, and E2E suites cover the applicable critical scenarios in the testing strategy and pass for the release candidate, including Android app journeys and iOS simulator journeys. Recorded real-provider and device smoke checks complement those suites.

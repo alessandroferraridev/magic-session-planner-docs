@@ -1,6 +1,22 @@
 # Authentication
 
-Status: accepted on 26 November 2026. Google and Apple are the only MVP sign-in methods on both iOS and Android. NestJS owns users, linked identities, authorization, and application sessions. There are no local usernames/passwords, magic links, recovery codes, email collection requirement, or email delivery service. Any future email authentication needs a separate scope change.
+Status: accepted on 26 November 2026; provider availability updated on 2 December 2026. Google and Apple are the only supported sign-in methods on both iOS and Android. Decision of 2 December 2026: Google and Apple are both implemented-ready, but **Apple is disabled** until the paid Apple Developer Program is funded, and the first distribution is a directly installed (sideloaded) Android APK without store publication. NestJS owns users, linked identities, authorization, and application sessions. There are no local usernames/passwords, magic links, recovery codes, email collection requirement, or email delivery service. Any future email authentication needs a separate scope change.
+
+## Provider availability
+
+Provider support is code; provider availability is configuration. Every flow, rule and test in this document applies to both providers, but a deployment only accepts the providers it enables:
+
+| Layer | Setting | Current value |
+| --- | --- | --- |
+| API | `AUTH_PROVIDERS` (comma-separated, validated at startup, never empty) | `google` in staging and production |
+| API contract | `GET /v1/auth/providers` (public, non-personal, cacheable five minutes) lists enabled providers and their per-platform flow | Google only |
+| API enforcement | Every provider-specific auth route refuses a disabled or unknown provider with `403 AUTH_PROVIDER_DISABLED` before any work | Apple refused |
+| App build | `APP_APPLE_SIGN_IN` adds the iOS Sign in with Apple capability and lets the build offer Apple | `false` |
+| App UI | Shows providers enabled by the API **and** supported by the build, in the API's order | Google |
+
+Consequences while Apple is disabled: every account has a single Google identity, so linking a second provider is not offered and losing Google access cannot be recovered in the app (the recovery rule below still applies). No Apple registration, service identifier, key, callback or server notification endpoint is provisioned or reachable.
+
+Enabling Apple later requires, in order: the Apple Developer Program membership; the App ID with the Sign in with Apple capability and the service identifiers listed below; Team/Key IDs and the private key as deployment secrets; the Android browser callback on the stable API hostname; the Apple-specific tests and real-provider smoke checks; then `AUTH_PROVIDERS=google,apple` on the API and `APP_APPLE_SIGN_IN=true` builds. iOS store publication also depends on it: App Store Review Guideline 4.8 asks apps that use a third-party login such as Google to offer an equivalent privacy-preserving option, which Sign in with Apple provides.
 
 ## Identity and onboarding
 
@@ -24,7 +40,7 @@ Status: accepted on 26 November 2026. Google and Apple are the only MVP sign-in 
 
 Google requires native configuration/development builds; Apple's Expo SDK is iOS-only. Android browser auth is an explicit requirement. See [Expo Google sign-in](https://docs.expo.dev/guides/google-authentication/), [Expo AppleAuthentication](https://docs.expo.dev/versions/latest/sdk/apple-authentication/), [Apple web configuration](https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web), and [Apple authorization and app return](https://developer.apple.com/documentation/signinwithapplerestapi/request-an-authorization-to-the-sign-in-with-apple-server).
 
-Register exact HTTPS callbacks on the assigned staging/production `vercel.app` hostnames; no purchased domain is assumed. Client IDs, Apple Team/Key IDs, signing fingerprints, credentials, and assigned hostnames are provisioning outputs, not product decisions. Registrations do not already exist. Verify both providers on both platforms before completing auth.
+Register exact HTTPS callbacks on the assigned staging/production `vercel.app` hostnames; no purchased domain is assumed. Client IDs, Apple Team/Key IDs, signing fingerprints, credentials, and assigned hostnames are provisioning outputs, not product decisions. Registrations do not already exist. Google needs a Web client (server verification) and an Android client bound to the package name and the release signing certificate SHA-1 published in the app README. Verify each enabled provider on each distributed platform before completing auth; Apple verification happens when it is enabled.
 
 ## Transactions, callbacks, and abuse prevention
 
@@ -58,5 +74,5 @@ Follow the [immediate security transaction](./data-and-api.md#immediate-security
 
 Users recover Google/Apple access through that provider. Either already linked identity resolves the same account. If access to every linked provider is lost, there is no independent app recovery or support-based identity reassignment. Explain this and offer linking the second provider in settings.
 
-Auth completion requires working registrations, first/returning sign-in, 18+ onboarding, linking/unlinking, immediate access revocation, rotation/reuse detection, provider grant revocation, and deletion. Unit, integration, HTTP E2E and native E2E cover forged/replayed credentials, expired proofs, cross-account linking, last-provider protection, concurrent refresh, wrong-environment callbacks, and identical display names. Recorded real-provider checks on iOS/Android complement controlled issuer tests. These are implementation tasks; no authentication product decision remains open.
+Auth completion (for the enabled providers; Apple-specific items when Apple is enabled) requires working registrations, first/returning sign-in, 18+ onboarding, linking/unlinking, immediate access revocation, rotation/reuse detection, provider grant revocation, and deletion. Unit, integration, HTTP E2E and native E2E cover forged/replayed credentials, expired proofs, cross-account linking, last-provider protection, concurrent refresh, wrong-environment callbacks, and identical display names. Recorded real-provider checks on the distributed platforms (currently Google on Android) complement controlled issuer tests; Apple is covered by controlled issuer tests until enabled. These are implementation tasks; no authentication product decision remains open.
 The API integration follows [NestJS authentication](https://docs.nestjs.com/security/authentication). Retention and credential cleanup are specified in [Operations](./operations.md#retention-schedule); test suites and release scenarios are specified in [Testing strategy](./testing-strategy.md).

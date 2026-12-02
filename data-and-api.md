@@ -146,7 +146,8 @@ All routes below use `/v1`, except health. Contracts use the accepted [authentic
 
 | Method and route | Purpose and access |
 | --- | --- |
-| `POST /auth/:provider/start` | Create single-use transaction/nonce and app challenge; only Google or Apple, fixed environment and action |
+| `GET /auth/providers` | Public, non-personal list of the sign-in providers enabled in this deployment with their per-platform flow; cacheable five minutes |
+| `POST /auth/:provider/start` | Create single-use transaction/nonce and app challenge; only an enabled provider (`403 AUTH_PROVIDER_DISABLED` otherwise), fixed environment and action |
 | `POST /auth/apple/callback` | Android browser form-post return; validate state/code/nonce and redirect only an opaque 60-second completion code |
 | `POST /auth/complete` | Redeem browser completion code with app-held verifier; no credentials in app-return URL |
 | `POST /auth/apple/notifications` | Verified Apple server-to-server revocation/account-event callback; no application bearer credential, mandatory signed provider validation |
@@ -162,7 +163,7 @@ All routes below use `/v1`, except health. Contracts use the accepted [authentic
 
 The app receives the API's access token, not a provider token for general API authorization. Native exchange is used for Google on both platforms and Apple on iOS; browser completion is used for Apple Android. First sign-in creates an onboarding account under issuer/subject uniqueness; settings link/unlink only under the accepted fresh-proof rules. No local registration, password reset, or recovery code endpoint exists. Provider account recovery belongs to the provider. Session revocation stops refresh and access immediately through the current session/account check on protected requests; access JWTs last 15 minutes and refresh sessions have 30-day inactivity/90-day absolute limits.
 
-Authentication and completed onboarding are required for product routes; profile/onboarding, identity/session settings and own account deletion remain available to incomplete accounts. Provider callbacks use their own signed/transaction validation, never an application-auth bypass. Health is the only public diagnostic route.
+Authentication and completed onboarding are required for product routes; profile/onboarding, identity/session settings and own account deletion remain available to incomplete accounts. Provider callbacks use their own signed/transaction validation, never an application-auth bypass. Health is the only public diagnostic route; `GET /auth/providers` is public configuration, not diagnostics.
 
 | Method and route | Purpose and access |
 | --- | --- |
