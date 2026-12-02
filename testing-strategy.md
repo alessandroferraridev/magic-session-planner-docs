@@ -103,6 +103,8 @@ Real social consent, push receipt delivery, actual pinned Workflow deployment, f
 
 Unit and integration suites control geocoding, push, and social issuer boundaries. API/full-system E2E run the real application, provider-token verification, and database; controlled issuer keys make credentials deterministic without disabling validation. The app has no local password or mailbox dependency.
 
+Device E2E uses the same principle (implemented 2 December 2026, API #15, app #10): the API E2E server (`npm run e2e:server`, under `test/`, never deployed, `APP_ENV=test` only) is the real API with controlled issuer keys and a test-only route that signs an ID token for a transaction nonce. Staging-only E2E app builds (`APP_E2E_AUTH=true`, never distributed) obtain the token there instead of opening the Google account picker; transactions, exchange, sessions and profile calls are real. Maestro thus covers signed-in journeys (first sign-in, onboarding, home, settings, sign out, returning sign-in) on every app PR, and captures the [user guide](./guide/README.md) screenshots.
+
 Controlled issuer tests do not verify real provider consent UI. Before release, smoke-test each enabled provider (currently Google) on each distributed platform (currently Android) with dedicated accounts; Apple joins when it is enabled. Test native callbacks, browser return where needed, permission prompts, and profile creation on devices. Do not assume an iOS-only SDK supplies Android support.
 
 Any test adapter must use explicit configuration, fail to activate in production, and never provide an auth bypass. Keep credentials outside the repository and redact provider tokens/codes, private addresses, and provider responses from reports and recordings.
