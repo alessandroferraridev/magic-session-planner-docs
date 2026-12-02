@@ -24,7 +24,7 @@ Conferma di avere almeno 18 anni, accetta i termini e le regole della community 
 
 ![Home](../images/03-home.png)
 
-La home ti saluta con il tuo nome pubblico e porta a **Impostazioni** e **Stato del server**. Creare, cercare e prenotare partite arriverà qui nei prossimi rilasci.
+La home ti saluta con il tuo nome pubblico e porta a **Organizza una partita**, **Le mie partite**, **I miei luoghi**, **Impostazioni** e **Stato del server**. Cercare e prenotare le partite degli altri arriverà nei prossimi rilasci.
 
 ## 4. Impostazioni
 
@@ -36,3 +36,34 @@ La home ti saluta con il tuo nome pubblico e porta a **Impostazioni** e **Stato 
 - **Esci** chiude la sessione su questo dispositivo; **Esci da tutti i dispositivi** la chiude su tutti.
 
 Rientrando con lo stesso account ritrovi lo stesso profilo.
+
+## 5. Salva un luogo
+
+![Salvataggio di un luogo](../images/06-venue.png)
+
+Da **I miei luoghi** scrivi l'indirizzo (via, numero civico e città), tocca **Cerca indirizzo** e scegli il risultato giusto. Dai un nome al luogo, scegli **Luogo pubblico** o **Casa privata** e tocca **Salva luogo**. L'app mostra la città a cui appartiene l'indirizzo.
+
+In entrambi i casi l'indirizzo esatto è privato: lo vedi solo tu e, in seguito, i giocatori che approvi. Tutti gli altri vedono solo la città.
+
+## 6. Organizza una partita
+
+![Scelta del formato](../images/07-host-format.png)
+
+Da **Organizza una partita**:
+
+- scegli il luogo, un titolo, una descrizione facoltativa e la lingua di gioco;
+- imposta data, ora di inizio (ora locale del luogo) e durata;
+- imposta i **giocatori in totale**, contando tutti al tavolo. **Gioco anch'io** è attivo di default e occupa un posto: la schermata mostra quanti posti restano liberi;
+- cerca il formato (per esempio "commander") e sceglilo. L'app chiede solo ciò che serve a quel formato, come il bracket Commander, chi porta i mazzi, i proxy o le buste per giocatore, e controlla che il numero di giocatori sia compatibile con i suoi tavoli.
+
+Tocca **Crea bozza**. I formati che richiedono un formato base o dei modificatori non sono ancora disponibili.
+
+## 7. La tua partita
+
+![Bozza con posti liberi](../images/08-draft.png)
+
+Una nuova partita è una **Bozza**, visibile solo a te. Un tavolo da quattro in cui giochi mostra **3 posti liberi su 4**; tocca **Non gioco** per liberare il tuo posto (4 liberi) o **Gioco anch'io** per riprenderlo.
+
+![Partita pubblicata](../images/09-published.png)
+
+Tocca **Pubblica** per renderla visibile agli altri: vedono titolo, orario, formato e città, mai l'indirizzo. **Mostra indirizzo esatto** lo mostra a te. **Annulla partita** la annulla. Le tue partite sono elencate in **Le mie partite**.
