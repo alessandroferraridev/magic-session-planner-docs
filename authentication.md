@@ -18,6 +18,21 @@ Consequences while Apple is disabled: every account has a single Google identity
 
 Enabling Apple later requires, in order: the Apple Developer Program membership; the App ID with the Sign in with Apple capability and the service identifiers listed below; Team/Key IDs and the private key as deployment secrets; the Android browser callback on the stable API hostname; the Apple-specific tests and real-provider smoke checks; then `AUTH_PROVIDERS=google,apple` on the API and `APP_APPLE_SIGN_IN=true` builds. iOS store publication also depends on it: App Store Review Guideline 4.8 asks apps that use a third-party login such as Google to offer an equivalent privacy-preserving option, which Sign in with Apple provides.
 
+### Enabling Apple: deployment configuration
+
+The API refuses to start with `AUTH_PROVIDERS` including `apple` unless every value below is set (names only; values are provisioning outputs kept as deployment secrets):
+
+| Variable | Purpose |
+| --- | --- |
+| `APPLE_BUNDLE_ID` | App ID: audience of native iOS ID tokens and client of their authorization codes |
+| `APPLE_SERVICE_ID` | Services ID of the environment: audience of the Android browser flow |
+| `APPLE_TEAM_ID`, `APPLE_KEY_ID`, `APPLE_PRIVATE_KEY` | Sign in with Apple key (PKCS#8) used to sign the short-lived client secret |
+| `APPLE_REDIRECT_URI` | Registered callback `https://<api host>/v1/auth/apple/callback` |
+| `APPLE_APP_RETURN_URL` | Fixed app return route `<app scheme>://auth/apple` (staging scheme `magicsessionplanner-staging`); must equal the app's `extra.appleReturnUrl` |
+| `AUTH_CREDENTIAL_KEY` | Base64 of 32 random bytes; encrypts Apple revocation credentials outside PostgreSQL |
+
+The scheduled maintenance run also needs the Apple variables and `AUTH_CREDENTIAL_KEY` in its GitHub environment to retry queued grant revocations.
+
 ## Identity and onboarding
 
 - Identify users by an internal UUID and a unique verified provider issuer/subject pair. Allow one Google and one Apple identity per user. Never merge by matching email or public name; reject linking an identity already attached to another user with `409 IDENTITY_ALREADY_LINKED`. Account merging and ownership transfers are outside the MVP.
@@ -54,7 +69,7 @@ A production Android client (base package) and an iOS client are added when thos
 
 ## Implementation status
 
-Implemented on 2 December 2026 (API #12, app #8): Google sign-in on Android with single-use transactions (installation-bound, S256 verifier, nonce), first sign-in account creation with concurrent-safe identity uniqueness, returning sign-in, RS256 access tokens with key rotation support, rotating refresh tokens with reuse revocation, 30/90-day limits, per-request session/account checks, logout, logout-all, device list and per-device revocation, profile and versioned 18+/policy onboarding, the display-name filter and PostgreSQL throttles. Still to implement in step 2: explicit identity linking/unlinking with fresh proofs, the Apple flows (native iOS, Android browser callback, completion code and server notifications) behind the disabled provider flag, and retention cleanup of expired transactions, sessions and throttle buckets.
+Implemented on 2 December 2026 (API #12–#14, app #8–#9): Google sign-in on Android with single-use transactions (installation-bound, S256 verifier, nonce), first sign-in account creation with concurrent-safe identity uniqueness, returning sign-in, RS256 access tokens with key rotation support, rotating refresh tokens with reuse revocation, 30/90-day limits, per-request session/account checks, logout, logout-all, device list and per-device revocation, profile and versioned 18+/policy onboarding, the display-name filter and PostgreSQL throttles; explicit linking/unlinking (link/unlink transactions, fresh proofs issued within five minutes and bound to the transaction nonce, never merging accounts, last-identity protection, unlink revokes every session, five attempts per hour per user); the Apple flows behind the disabled provider flag (native iOS exchange with the authorization code, Android browser callback with a 60-second completion code redeemed by `POST /auth/complete`, verified server notifications, AES-256-GCM encrypted revocation credential and retryable grant revocation); daily bounded retention of auth transactions, sessions, consumed refresh tokens and throttle buckets. All Apple paths are covered by controlled-issuer and controlled-Apple-client tests; Apple's real endpoints are never called until Apple is enabled. Not yet: Google on iOS (with iOS distribution), real-provider Apple smoke checks (need the Apple Developer Program) and account deletion with Apple grant revocation (later step).
 
 ## Transactions, callbacks, and abuse prevention
 

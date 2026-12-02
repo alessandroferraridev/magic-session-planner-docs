@@ -158,8 +158,9 @@ All routes below use `/v1`, except health. Contracts use the accepted [authentic
 | `GET /me/auth-sessions` | List own devices/sessions with redacted metadata |
 | `DELETE /me/auth-sessions/:id` | Revoke one owned session immediately |
 | `GET /me/identities` | List linked provider labels without credentials |
-| `POST /me/identities/:provider/link` | Complete explicit linking with fresh proof of existing and new provider identities |
-| `DELETE /me/identities/:provider` | Fresh proof of remaining provider; reject last-provider removal and revoke all sessions |
+| `POST /me/identities/:provider/start` | Authenticated single-use `link`/`unlink` transaction (nonce, app challenge, installation); carries the Apple authorization URL when a browser proof is required on this platform |
+| `POST /me/identities/:provider/link` | Complete explicit linking with fresh proofs (≤ 5 minutes, same transaction nonce) of the existing and new provider identities. Errors: `409 IDENTITY_ALREADY_LINKED` (identity belongs to another account; never merged), `409 PROVIDER_ALREADY_LINKED`, `401 PROVIDER_CREDENTIAL_INVALID`, `429 RATE_LIMITED` (5 per hour per user) |
+| `DELETE /me/identities/:provider` | Fresh proof of the remaining provider; `409 LAST_IDENTITY`, `404 IDENTITY_NOT_LINKED`; queues the provider grant revocation and revokes all sessions, including the current one |
 
 The app receives the API's access token, not a provider token for general API authorization. Native exchange is used for Google on both platforms and Apple on iOS; browser completion is used for Apple Android. First sign-in creates an onboarding account under issuer/subject uniqueness; settings link/unlink only under the accepted fresh-proof rules. No local registration, password reset, or recovery code endpoint exists. Provider account recovery belongs to the provider. Session revocation stops refresh and access immediately through the current session/account check on protected requests; access JWTs last 15 minutes and refresh sessions have 30-day inactivity/90-day absolute limits.
 
@@ -205,7 +206,7 @@ Authentication and completed onboarding are required for product routes; profile
 
 Use the restricted operator CLI for report review, account disable and unsafe-session cancellation, with audited actor/reason/time. Do not expose a public admin role assignment or build an admin UI in the MVP.
 
-Authentication error codes in use: `AUTH_PROVIDER_DISABLED`, `AUTH_TRANSACTION_INVALID`, `PROVIDER_CREDENTIAL_INVALID`, `REFRESH_TOKEN_INVALID` (a reused refresh token also revokes its session), `ACCOUNT_UNAVAILABLE`, `ONBOARDING_REQUIRED` (product routes before onboarding), `POLICY_VERSION_OUTDATED`, plus `UNAUTHENTICATED`, `CONTENT_NOT_ALLOWED` and `RATE_LIMITED` with `Retry-After`.
+Authentication error codes in use: `AUTH_PROVIDER_DISABLED`, `AUTH_TRANSACTION_INVALID`, `PROVIDER_CREDENTIAL_INVALID`, `REFRESH_TOKEN_INVALID` (a reused refresh token also revokes its session), `ACCOUNT_UNAVAILABLE`, `ONBOARDING_REQUIRED` (product routes before onboarding), `POLICY_VERSION_OUTDATED`, `IDENTITY_ALREADY_LINKED`, `PROVIDER_ALREADY_LINKED`, `IDENTITY_NOT_LINKED`, `LAST_IDENTITY`, plus `UNAUTHENTICATED`, `CONTENT_NOT_ALLOWED` and `RATE_LIMITED` with `Retry-After`. The Apple browser callback never answers with JSON errors to the browser: it redirects to the app return route with `error=cancelled|failed`.
 
 ## Discovery request example
 
