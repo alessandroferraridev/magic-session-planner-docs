@@ -151,7 +151,7 @@ All routes below use `/v1`, except health. Contracts use the accepted [authentic
 | `POST /auth/apple/callback` | Android browser form-post return; validate state/code/nonce and redirect only an opaque 60-second completion code |
 | `POST /auth/complete` | Redeem browser completion code with app-held verifier; no credentials in app-return URL |
 | `POST /auth/apple/notifications` | Verified Apple server-to-server revocation/account-event callback; no application bearer credential, mandatory signed provider validation |
-| `POST /auth/:provider/exchange` | Verify supported native SDK credentials with transaction proof; resolve/create the application user and issue the app session |
+| `POST /auth/:provider/exchange` | Verify supported native SDK credentials with transaction proof (installation ID, code verifier for the S256 challenge sent to start, ID token carrying the start nonce); the transaction is consumed by any attempt; resolve/create the application user and issue the app session. Errors: `400 AUTH_TRANSACTION_INVALID`, `401 PROVIDER_CREDENTIAL_INVALID`, `403 ACCOUNT_UNAVAILABLE`, `429 RATE_LIMITED` |
 | `POST /auth/refresh` | Authenticate with a valid refresh token, rotate it, and issue a new short-lived access token |
 | `POST /auth/logout` | Revoke the current authentication session using a valid session credential; repeated logout is safe |
 | `POST /auth/logout-all` | Authenticated operation revoking all of the user's authentication sessions |
@@ -204,6 +204,8 @@ Authentication and completed onboarding are required for product routes; profile
 | `GET /health/live` and `GET /health/ready` | Public minimal service status; detailed diagnostics restricted |
 
 Use the restricted operator CLI for report review, account disable and unsafe-session cancellation, with audited actor/reason/time. Do not expose a public admin role assignment or build an admin UI in the MVP.
+
+Authentication error codes in use: `AUTH_PROVIDER_DISABLED`, `AUTH_TRANSACTION_INVALID`, `PROVIDER_CREDENTIAL_INVALID`, `REFRESH_TOKEN_INVALID` (a reused refresh token also revokes its session), `ACCOUNT_UNAVAILABLE`, `ONBOARDING_REQUIRED` (product routes before onboarding), `POLICY_VERSION_OUTDATED`, plus `UNAUTHENTICATED`, `CONTENT_NOT_ALLOWED` and `RATE_LIMITED` with `Retry-After`.
 
 ## Discovery request example
 
