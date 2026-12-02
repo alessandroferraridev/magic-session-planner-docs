@@ -57,7 +57,7 @@ Depends on step 1 and provisioning the accepted provider registrations/platform 
 
 **Complete when:** Google works on Android through the verified native SDK flow (and on iOS simulator builds), Apple flows are implemented behind the disabled provider flag and pass controlled-issuer tests, first sign-in creates a profile, returning sign-in resolves the same user, and identity linking/session revocation follow the accepted rules. Logs contain no provider credentials, codes, tokens, or sensitive profile data.
 
-Progress (2 December 2026): Google sign-in on Android, application sessions, profile/onboarding and device management are implemented and tested with a controlled issuer; real Google consent is verified manually on the staging APK. Remaining for step 2: identity linking/unlinking, the disabled Apple flows and auth retention cleanup.
+Progress (2 December 2026): Google sign-in on Android, application sessions, profile/onboarding, device management, explicit identity linking/unlinking, the Apple flows behind the disabled provider flag (controlled-issuer and controlled-Apple-client tests) and auth retention cleanup are implemented. Remaining: manual verification of real Google consent on the staging APK, and Google on iOS, which waits for the iOS distribution decision (no iOS builds are distributed while the Apple Developer Program is unfunded).
 
 ## Step 3 Publish hosted sessions
 
