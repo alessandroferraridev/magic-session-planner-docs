@@ -229,6 +229,8 @@ Content-Type: application/json
 }
 ```
 
+Implemented in step 4 (December 2026, API #19). Optional body fields: `radiusKm` (1-100, default 25), `startsAfter` (clamped to now) and `startsBefore` (after `startsAfter`, window at most 90 days, default 30), `minAvailableSeats`, `formatCodes` (primary or base code), `families` and `modifierCodes` (any overlap), `mediums` (`paper`, `device-play`), `playIntents` (`learning`, `casual`, `tuned`, `competitive`), `playLanguages` (at most 20 values per facet), `limit` (default 20, at most 50), `offset` (at most 1,000) and `language` (`en`/`it`, for format labels). The API resolves the position to a canonical city with the geocoder, then returns published sessions with open seats in that city and in the cities whose centroid lies within the radius, ordered by city distance (never returned), start time and ID. The response holds `origin` (the resolved city), `radiusKm`, `sessions` and `nextOffset` (`null` on the last page), with `Cache-Control: private, no-store`. Errors: `422 CITY_UNRESOLVED`, `503 GEOCODING_UNAVAILABLE`, `429 RATE_LIMITED` and validation errors (`startsBefore: after-start`, `window-too-long`).
+
 Return session ID, title, compact formatSummary, playLanguage, safe host ID/display name, UTC start/end, timezone, city, capacity, confirmed count, available seats and version. Discovery exposes no venue name, exact or approximate venue coordinates, map point, address, or precise distance. Unapproved detail uses the same city-only disclosure. The protected location endpoint returns the exact address and point for the host or an active approved participant to render the detail map.
 
 ## Contract rules
