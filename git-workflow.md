@@ -71,7 +71,7 @@ Do not merge ordinary features directly into `main`. Documentation changes also 
 1. Select a tested `dev` commit and create `release/<version>`.
 2. Stabilize that branch with bug fixes, version updates, migration validation, and release notes. New features continue separately on `dev`.
 3. Validate artifacts built from the release candidate. Keep candidate validation separate from a staging deployment that may have advanced with `dev`; the candidate must be identified by commit and artifact version.
-4. Merge the release branch into `main` through a pull request and tag the resulting release commit, for example `v0.1.0`.
+4. Merge the release branch into `main` through a pull request and tag the resulting release commit, for example `v0.1.0`. Publish the GitHub Release for that tag: in the app repository this runs **Android APK**, which builds the tagged commit and attaches the signed `msp-X.Y.Z.apk` to the release (against the staging API until production is enabled). A manual run with the `tag` input attaches or rebuilds it for an existing release.
 5. Return the released changes to `dev` through a synchronization pull request. Verify release fixes are present before deleting the release branch.
 6. Deploy the tested API artifact or distribute the mobile release build according to the environment's release process.
 
