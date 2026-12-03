@@ -140,7 +140,7 @@ Document environment setup, database lifecycle, native build prerequisites, and 
 | Trigger | Required verification once test infrastructure exists |
 | --- | --- |
 | API PR into dev | Unit, database integration, and HTTP E2E suites; lint, type checks, and build |
-| App PR into dev | Unit and integration suites, build validation, and Android device E2E smoke; add iOS smoke for native configuration, authentication, navigation, and permission changes |
+| App PR into dev | Unit and integration suites, build validation, and Android device E2E smoke. iOS smoke runs on demand for a pull request that changes native configuration, authentication, navigation or permissions, and automatically on `dev` after native-configuration changes |
 | Integrated dev and release candidate | Full mobile E2E regression on Android and iOS against an identified API test artifact; API compatibility checks |
 | PR into main or hotfix release | Applicable unit and integration suites, API HTTP E2E, full mobile E2E for mobile or shared-flow changes, and recorded real-provider/device release smoke checks |
 
