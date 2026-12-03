@@ -41,7 +41,9 @@ Choose the **search radius** (10, 25, 50 or 100 km) and tap **Find games near me
 
 Each card shows the title, the format (and the Commander bracket), date and time in the game's local time, the city, the host and the seats still open. Tap a card to see the game: as a visitor you see the city, never the address. **Show more games** loads the next ones; **Search again here** repeats the search with a new position. Results do not refresh on their own.
 
-If no game has open seats within the radius, try a wider one or host a game yourself.
+**Filters** narrows the list: type of game (Constructed, Commander, Limited, Cube, Multiplayer), games starting within 7, 30 or 90 days, level (learning, casual, tuned, competitive) and language of play. The button shows how many filters are on; **Clear filters** removes them.
+
+If no game has open seats within the radius (or matches the filters), try a wider one or host a game yourself.
 
 If you refuse the location permission, the app explains how to turn it on: **Open settings** takes you to the phone's settings for this app, then tap **Try again**. If the position cannot be found (for example with location turned off), turn it on and try again. The other tabs work without location.
 

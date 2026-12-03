@@ -11,4 +11,4 @@ Screenshots are not taken by hand. The app's Android device E2E job (Maestro on 
 
 To refresh them after a change to the app, download the artifact of the latest successful run on `dev` and replace the files in `images/` (`guide-NN-name.png` → `NN-name.png`). Update the guide together with each roadmap step that changes what users see.
 
-Current screenshots: app `dev` after the hosting release (step 3, December 2026), English UI. Screenshots 06-09 come from the hosting flow, with venue address lookups answered by the E2E server's fixture geocoder.
+Current screenshots: app `dev` after the discovery release (step 4, 3 December 2026), English UI. Screenshots 06-09 come from the hosting flow, with venue address lookups answered by the E2E server's fixture geocoder; 10 comes from the discovery flow, with the emulator at Milan. 03 shows Discover before a search (its flow has no published game yet).

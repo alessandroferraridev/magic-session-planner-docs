@@ -43,7 +43,9 @@ Scegli il **raggio di ricerca** (10, 25, 50 o 100 km) e tocca **Trova partite vi
 
 Ogni scheda mostra titolo, formato (e bracket Commander), data e ora locali della partita, città, organizzatore e posti ancora liberi. Tocca una scheda per vedere la partita: da visitatore vedi la città, mai l'indirizzo. **Mostra altre partite** carica le successive; **Cerca di nuovo qui** ripete la ricerca con una nuova posizione. I risultati non si aggiornano da soli.
 
-Se nel raggio non ci sono partite con posti liberi, prova un raggio più ampio o organizzane una tu.
+**Filtri** restringe l'elenco: tipo di partita (Costruito, Commander, Limited, Cube, Multigiocatore), partite che iniziano entro 7, 30 o 90 giorni, livello (per imparare, casual, rodato, competitivo) e lingua di gioco. Il pulsante indica quanti filtri sono attivi; **Azzera filtri** li toglie.
+
+Se nel raggio non ci sono partite con posti liberi (o che corrispondono ai filtri), prova un raggio più ampio o organizzane una tu.
 
 Se rifiuti il permesso di posizione, l'app spiega come attivarlo: **Apri impostazioni** porta alle impostazioni del telefono per questa app, poi tocca **Riprova**. Se la posizione non si trova (per esempio con la localizzazione spenta), attivala e riprova. Le altre schede funzionano senza posizione.
 
