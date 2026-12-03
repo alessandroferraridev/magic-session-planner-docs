@@ -24,7 +24,9 @@ Conferma di avere almeno 18 anni, accetta i termini e le regole della community 
 
 ![Home](../images/03-home.png)
 
-La home ti saluta con il tuo nome pubblico e porta a **Organizza una partita**, **Le mie partite**, **I miei luoghi**, **Impostazioni** e **Stato del server**. Cercare e prenotare le partite degli altri arriverà nei prossimi rilasci.
+La home ti saluta con il tuo nome pubblico. Sotto **Organizza** trovi **Organizza una partita**, **Le mie partite** e **I miei luoghi**; sotto **Account**, **Impostazioni** e **Stato del server**. Cercare e prenotare le partite degli altri arriverà nei prossimi rilasci.
+
+Ogni altra schermata ha una freccia per tornare indietro in alto a sinistra (funziona anche il gesto o il tasto indietro del telefono). Una barra di navigazione in basso arriverà insieme alla ricerca delle partite.
 
 ## 4. Impostazioni
 
@@ -56,13 +58,13 @@ Da **Organizza una partita**:
 - imposta i **giocatori in totale**, contando tutti al tavolo. **Gioco anch'io** è attivo di default e occupa un posto: la schermata mostra quanti posti restano liberi;
 - cerca il formato (per esempio "commander") e sceglilo. L'app chiede solo ciò che serve a quel formato, come il bracket Commander, chi porta i mazzi, i proxy o le buste per giocatore, e controlla che il numero di giocatori sia compatibile con i suoi tavoli.
 
-Tocca **Crea bozza**. I formati che richiedono un formato base o dei modificatori non sono ancora disponibili.
+Il riepilogo in fondo mostra i posti che resteranno liberi, accanto a **Crea bozza**. Toccalo per creare la partita. I formati che richiedono un formato base o dei modificatori non sono ancora disponibili.
 
 ## 7. La tua partita
 
 ![Bozza con posti liberi](../images/08-draft.png)
 
-Una nuova partita è una **Bozza**, visibile solo a te. Un tavolo da quattro in cui giochi mostra **3 posti liberi su 4**; tocca **Non gioco** per liberare il tuo posto (4 liberi) o **Gioco anch'io** per riprenderlo.
+Una nuova partita è una **Bozza** (l'etichetta colorata sotto il titolo), visibile solo a te. I pallini indicano i posti, uno pieno per ogni posto occupato, e il testo dice lo stesso: un tavolo da quattro in cui giochi mostra **3 posti liberi su 4**; tocca **Non gioco** per liberare il tuo posto (4 liberi) o **Gioco anch'io** per riprenderlo.
 
 ![Partita pubblicata](../images/09-published.png)
 
