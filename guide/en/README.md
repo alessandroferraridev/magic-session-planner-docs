@@ -22,7 +22,9 @@ Confirm you are 18 or older and accept the terms and community rules, then tap *
 
 ![Home](../images/03-home.png)
 
-The home screen greets you by your display name and leads to **Host a game**, **My hosted games**, **My venues**, **Settings** and **Server status**. Finding and joining other players' games will appear here in the next releases.
+The home screen greets you by your display name. Under **Hosting** you find **Host a game**, **My hosted games** and **My venues**; under **Account**, **Settings** and **Server status**. Finding and joining other players' games will appear here in the next releases.
+
+Every other screen has a back arrow at the top left (the phone's back gesture or button works too). A bottom navigation bar will arrive together with game discovery.
 
 ## 4. Settings
 
@@ -54,13 +56,13 @@ From **Host a game**:
 - set the **players in total**, counting everyone at the table. **I play too** is on by default and takes one of the seats: the screen shows how many seats remain open;
 - search the format (for example "commander") and choose it. The app asks only what that format needs, such as the Commander bracket, who brings the decks, proxies or packs per player, and checks that the number of players fits its tables.
 
-Tap **Create draft**. Formats that need a base format or modifiers are not offered yet.
+The summary at the bottom shows the seats that will be open, next to **Create draft**. Tap it to create the game. Formats that need a base format or modifiers are not offered yet.
 
 ## 7. Your game
 
 ![Draft with open seats](../images/08-draft.png)
 
-A new game is a **Draft**, visible only to you. A four-player table where you play shows **3 of 4 seats open**; tap **I will not play** to free your seat (4 open) or **I will play too** to take it back.
+A new game is a **Draft** (the coloured label under the title), visible only to you. The dots show the seats, one filled for each taken seat, and the text says the same: a four-player table where you play shows **3 of 4 seats open**; tap **I will not play** to free your seat (4 open) or **I will play too** to take it back.
 
 ![Published game](../images/09-published.png)
 
