@@ -146,23 +146,25 @@ All routes below use `/v1`, except health. Contracts use the accepted [authentic
 
 | Method and route | Purpose and access |
 | --- | --- |
-| `POST /auth/:provider/start` | Create single-use transaction/nonce and app challenge; only Google or Apple, fixed environment and action |
+| `GET /auth/providers` | Public, non-personal list of the sign-in providers enabled in this deployment with their per-platform flow; cacheable five minutes |
+| `POST /auth/:provider/start` | Create single-use transaction/nonce and app challenge; only an enabled provider (`403 AUTH_PROVIDER_DISABLED` otherwise), fixed environment and action |
 | `POST /auth/apple/callback` | Android browser form-post return; validate state/code/nonce and redirect only an opaque 60-second completion code |
 | `POST /auth/complete` | Redeem browser completion code with app-held verifier; no credentials in app-return URL |
 | `POST /auth/apple/notifications` | Verified Apple server-to-server revocation/account-event callback; no application bearer credential, mandatory signed provider validation |
-| `POST /auth/:provider/exchange` | Verify supported native SDK credentials with transaction proof; resolve/create the application user and issue the app session |
+| `POST /auth/:provider/exchange` | Verify supported native SDK credentials with transaction proof (installation ID, code verifier for the S256 challenge sent to start, ID token carrying the start nonce); the transaction is consumed by any attempt; resolve/create the application user and issue the app session. Errors: `400 AUTH_TRANSACTION_INVALID`, `401 PROVIDER_CREDENTIAL_INVALID`, `403 ACCOUNT_UNAVAILABLE`, `429 RATE_LIMITED` |
 | `POST /auth/refresh` | Authenticate with a valid refresh token, rotate it, and issue a new short-lived access token |
 | `POST /auth/logout` | Revoke the current authentication session using a valid session credential; repeated logout is safe |
 | `POST /auth/logout-all` | Authenticated operation revoking all of the user's authentication sessions |
 | `GET /me/auth-sessions` | List own devices/sessions with redacted metadata |
 | `DELETE /me/auth-sessions/:id` | Revoke one owned session immediately |
 | `GET /me/identities` | List linked provider labels without credentials |
-| `POST /me/identities/:provider/link` | Complete explicit linking with fresh proof of existing and new provider identities |
-| `DELETE /me/identities/:provider` | Fresh proof of remaining provider; reject last-provider removal and revoke all sessions |
+| `POST /me/identities/:provider/start` | Authenticated single-use `link`/`unlink` transaction (nonce, app challenge, installation); carries the Apple authorization URL when a browser proof is required on this platform |
+| `POST /me/identities/:provider/link` | Complete explicit linking with fresh proofs (≤ 5 minutes, same transaction nonce) of the existing and new provider identities. Errors: `409 IDENTITY_ALREADY_LINKED` (identity belongs to another account; never merged), `409 PROVIDER_ALREADY_LINKED`, `401 PROVIDER_CREDENTIAL_INVALID`, `429 RATE_LIMITED` (5 per hour per user) |
+| `DELETE /me/identities/:provider` | Fresh proof of the remaining provider; `409 LAST_IDENTITY`, `404 IDENTITY_NOT_LINKED`; queues the provider grant revocation and revokes all sessions, including the current one |
 
 The app receives the API's access token, not a provider token for general API authorization. Native exchange is used for Google on both platforms and Apple on iOS; browser completion is used for Apple Android. First sign-in creates an onboarding account under issuer/subject uniqueness; settings link/unlink only under the accepted fresh-proof rules. No local registration, password reset, or recovery code endpoint exists. Provider account recovery belongs to the provider. Session revocation stops refresh and access immediately through the current session/account check on protected requests; access JWTs last 15 minutes and refresh sessions have 30-day inactivity/90-day absolute limits.
 
-Authentication and completed onboarding are required for product routes; profile/onboarding, identity/session settings and own account deletion remain available to incomplete accounts. Provider callbacks use their own signed/transaction validation, never an application-auth bypass. Health is the only public diagnostic route.
+Authentication and completed onboarding are required for product routes; profile/onboarding, identity/session settings and own account deletion remain available to incomplete accounts. Provider callbacks use their own signed/transaction validation, never an application-auth bypass. Health is the only public diagnostic route; `GET /auth/providers` is public configuration, not diagnostics.
 
 | Method and route | Purpose and access |
 | --- | --- |
@@ -204,6 +206,10 @@ Authentication and completed onboarding are required for product routes; profile
 
 Use the restricted operator CLI for report review, account disable and unsafe-session cancellation, with audited actor/reason/time. Do not expose a public admin role assignment or build an admin UI in the MVP.
 
+Authentication error codes in use: `AUTH_PROVIDER_DISABLED`, `AUTH_TRANSACTION_INVALID`, `PROVIDER_CREDENTIAL_INVALID`, `REFRESH_TOKEN_INVALID` (a reused refresh token also revokes its session), `ACCOUNT_UNAVAILABLE`, `ONBOARDING_REQUIRED` (product routes before onboarding), `POLICY_VERSION_OUTDATED`, `IDENTITY_ALREADY_LINKED`, `PROVIDER_ALREADY_LINKED`, `IDENTITY_NOT_LINKED`, `LAST_IDENTITY`, plus `UNAUTHENTICATED`, `CONTENT_NOT_ALLOWED` and `RATE_LIMITED` with `Retry-After`. The Apple browser callback never answers with JSON errors to the browser: it redirects to the app return route with `error=cancelled|failed`.
+
+Hosting routes implemented in step 3 (December 2026, API #16-#18): `POST /locations/search` (address text in the body, never the query string), `POST /venues`, `GET /venues/mine`, `PATCH /venues/:id`, `DELETE /venues/:id`, `GET /formats`, `GET /formats/:code/revisions/:revision`, `POST /format-suggestions`, `POST /sessions`, `GET /sessions/:id`, `PATCH /sessions/:id`, `POST /sessions/:id/publish`, `POST /sessions/:id/cancel`, `GET /sessions/:id/location` and `GET /me/sessions?status=...` (hosted sessions; requested/confirmed roles arrive with joining). Session creation requires a UUIDv7 `Idempotency-Key`: the same key with the same body replays the created session, with a different body it answers `409 IDEMPOTENCY_CONFLICT`. Edits, publication and the host seat toggle require `expectedVersion` (`409 CONFLICT` when stale). Visitors receive city-only detail; the venue and `/location` are host-only until approved participants exist (`403` otherwise). Per-account limits: 10 drafts, 5 published future sessions, 20 active memberships, start within 90 days, duration at most 24 hours, capacity 1-16; format suggestions 2 per 24 hours per user with at most 5 open. Hosting error codes: `GEOCODING_UNAVAILABLE`, `CITY_UNRESOLVED`, `VENUE_LIMIT_REACHED`, `DRAFT_LIMIT_REACHED`, `PUBLISHED_LIMIT_REACHED`, `MEMBERSHIP_LIMIT_REACHED`, `TABLE_FULL` (host opting in to a full table), `SESSION_CLOSED`, `FORMAT_PROFILE_CHANGED` (pinned revision no longer current), `UNSUPPORTED_FORMAT_SCHEMA`, `SUGGESTION_LIMIT_REACHED`, the formatSelection validation codes (`UNKNOWN_FORMAT`, `PROFILE_NOT_IN_FORMAT`, `PLAYERS_PER_GAME_MISMATCH`, `TEAM_SIZE_MISMATCH`, `STRUCTURE_NOT_SUPPORTED`, ...), and `409` with field `capacity: belowConfirmed` when a capacity edit would drop confirmed players.
+
 ## Discovery request example
 
 ```http
@@ -222,6 +228,8 @@ Content-Type: application/json
   "offset": 0
 }
 ```
+
+Implemented in step 4 (December 2026, API #19). Optional body fields: `radiusKm` (1-100, default 25), `startsAfter` (clamped to now) and `startsBefore` (after `startsAfter`, window at most 90 days, default 30), `minAvailableSeats`, `formatCodes` (primary or base code), `families` and `modifierCodes` (any overlap), `mediums` (`paper`, `device-play`), `playIntents` (`learning`, `casual`, `tuned`, `competitive`), `playLanguages` (at most 20 values per facet), `limit` (default 20, at most 50), `offset` (at most 1,000) and `language` (`en`/`it`, for format labels). The API resolves the position to a canonical city with the geocoder, then returns published sessions with open seats in that city and in the cities whose centroid lies within the radius, ordered by city distance (never returned), start time and ID. The response holds `origin` (the resolved city), `radiusKm`, `sessions` and `nextOffset` (`null` on the last page), with `Cache-Control: private, no-store`. Errors: `422 CITY_UNRESOLVED`, `503 GEOCODING_UNAVAILABLE`, `429 RATE_LIMITED` and validation errors (`startsBefore: after-start`, `window-too-long`).
 
 Return session ID, title, compact formatSummary, playLanguage, safe host ID/display name, UTC start/end, timezone, city, capacity, confirmed count, available seats and version. Discovery exposes no venue name, exact or approximate venue coordinates, map point, address, or precise distance. Unapproved detail uses the same city-only disclosure. The protected location endpoint returns the exact address and point for the host or an active approved participant to render the detail map.
 

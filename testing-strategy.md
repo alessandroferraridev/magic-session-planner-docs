@@ -103,7 +103,9 @@ Real social consent, push receipt delivery, actual pinned Workflow deployment, f
 
 Unit and integration suites control geocoding, push, and social issuer boundaries. API/full-system E2E run the real application, provider-token verification, and database; controlled issuer keys make credentials deterministic without disabling validation. The app has no local password or mailbox dependency.
 
-Controlled issuer tests do not verify real provider consent UI. Before release, smoke-test Google and Apple on the agreed platforms with dedicated accounts. Test native callbacks, browser return where needed, permission prompts, and profile creation on devices. Do not assume an iOS-only SDK supplies Android support.
+Device E2E uses the same principle (implemented 2 December 2026, API #15, app #10): the API E2E server (`npm run e2e:server`, under `test/`, never deployed, `APP_ENV=test` only) is the real API with controlled issuer keys and a test-only route that signs an ID token for a transaction nonce. Staging-only E2E app builds (`APP_E2E_AUTH=true`, never distributed) obtain the token there instead of opening the Google account picker; transactions, exchange, sessions and profile calls are real. Maestro thus covers signed-in journeys (first sign-in, onboarding, home, settings, sign out, returning sign-in) on every app PR, and captures the [user guide](./guide/README.md) screenshots. Since step 3 the E2E server also uses a fixture geocoder, and the hosting flow saves a venue, creates a four-player draft where the host plays (three open seats), publishes it (checking the status timeline and the "Your game is live" state) and reads the exact address. Since step 4 the navigation uses the bottom tabs, and a discovery flow refuses the location permission (recovery card and settings shortcut), then allows it with the emulator at Milan, finds the published game city-only and opens its detail without the address; the API E2E server's fixture geocoder resolves that position. Flows share the server's single test account, so `.maestro/config.yaml` fixes their order.
+
+Controlled issuer tests do not verify real provider consent UI. Before release, smoke-test each enabled provider (currently Google) on each distributed platform (currently Android) with dedicated accounts; Apple joins when it is enabled. Test native callbacks, browser return where needed, permission prompts, and profile creation on devices. Do not assume an iOS-only SDK supplies Android support.
 
 Any test adapter must use explicit configuration, fail to activate in production, and never provide an auth bypass. Keep credentials outside the repository and redact provider tokens/codes, private addresses, and provider responses from reports and recordings.
 
@@ -138,7 +140,7 @@ Document environment setup, database lifecycle, native build prerequisites, and 
 | Trigger | Required verification once test infrastructure exists |
 | --- | --- |
 | API PR into dev | Unit, database integration, and HTTP E2E suites; lint, type checks, and build |
-| App PR into dev | Unit and integration suites, build validation, and Android device E2E smoke; add iOS smoke for native configuration, authentication, navigation, and permission changes |
+| App PR into dev | Unit and integration suites, build validation, and Android device E2E smoke. iOS smoke runs on demand for a pull request that changes native configuration, authentication, navigation or permissions, and automatically on `dev` after native-configuration changes |
 | Integrated dev and release candidate | Full mobile E2E regression on Android and iOS against an identified API test artifact; API compatibility checks |
 | PR into main or hotfix release | Applicable unit and integration suites, API HTTP E2E, full mobile E2E for mobile or shared-flow changes, and recorded real-provider/device release smoke checks |
 
@@ -148,7 +150,7 @@ Publish sanitized reports and bounded failure diagnostics within included storag
 
 Failed required tests block integration or release. Retain failure evidence when rerunning a flaky test; address the cause rather than treating repeated retries as a passing result. A missing required critical scenario remains unfinished work.
 
-GitHub rulesets currently require pull requests but have no required CI checks because workflows do not exist yet. Add the real job names to the rulesets as the suites become operational; this specification does not enable those checks by itself.
+The API and app `dev` rulesets require the operational CI jobs listed in the [Git workflow](./git-workflow.md#configured-github-rulesets). Add new job names to the rulesets as further suites become operational; this specification does not enable those checks by itself.
 
 ## Feature completion criteria
 
