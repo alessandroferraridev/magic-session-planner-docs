@@ -2,6 +2,8 @@
 
 Use Gitflow with `main` for releases and `dev` for integration and staging. Apply the same branch roles in the API, app, and documentation repositories. API and mobile versions are independent, with explicit compatibility checks between them.
 
+Each code repository keeps a `CHANGELOG.md` (one section per version, linking the merged pull requests) and records the compatible version of the other side. Bump the minor version for each completed roadmap step before the pilot. Releases so far: API `v0.1.0` and app `v0.1.0` (3 December 2026, roadmap steps 1-4; milestone tags with GitHub Releases, no production delivery — see [Operations](./operations.md#deployment-and-environments)).
+
 This document defines the agreed workflow. GitHub rulesets and the `dev` default branch are configured in all three repositories as described below. API and app CI jobs exist and are required on `dev`; staging API delivery from `dev` is automated, while release/production delivery and mobile distribution remain setup tasks. Existing bootstrap commits on `main` remain as the starting history.
 
 ## Branch roles
@@ -107,7 +109,8 @@ When an API contract or product behavior changes, link the corresponding app, AP
 - [x] Configure `dev` as the default pull request target for routine work.
 - [x] Activate rulesets for `main`, `dev`, release and hotfix branches, and release tags; configure merge strategies.
 - [ ] Add actual required check names once CI jobs exist.
-- [ ] Configure staging, candidate validation, production delivery, mobile distribution, and tag triggers as the projects become runnable.
+- [x] First release through `release/0.1.0` → `main` → tag `v0.1.0` in the API and app (3 December 2026); the documentation was promoted to `main` at the same milestone.
+- [ ] Configure candidate validation, production delivery, store distribution, and tag triggers as the projects become runnable (staging delivery and the internal staging APK already run from `dev`).
 
 Keep application code, credentials, and deployment configuration changes in their respective repositories; the documentation repository records the shared process.
 
