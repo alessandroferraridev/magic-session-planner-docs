@@ -19,6 +19,7 @@ Each document owns the rules for its topic. Other documents link to those rules 
 | Operations | [Operations](./operations.md) | Free infrastructure, environments, quotas, support operations, retention and backup/restore duties |
 | Tests | [Testing strategy](./testing-strategy.md) | Unit/integration/E2E suites, test tools/runners, coverage, fixtures and CI gates |
 | Release readiness | [Quality and release](./quality-and-release.md) | Performance/privacy checks, isolated store-review demo, release evidence and rollback readiness |
+| Visual design | [Visual design](./design.md) | Dark blue/violet direction, colour tokens, design references, card-art format picker and artwork licensing |
 | Development | [Development roadmap](./development-roadmap.md) | Ordered implementation steps, dependencies and completion checks |
 | Git | [Git workflow](./git-workflow.md) | Branch roles, pull requests, GitHub protections, staging and release promotion |
 | User guide | [User guide](./guide/README.md) | How to use the app (English and Italian), with screenshots captured by the device E2E job; updated with each step that changes what users see |

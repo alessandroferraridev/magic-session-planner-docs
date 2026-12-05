@@ -121,6 +121,7 @@ Depends on steps 1 through 5.
 - Deploy Frankfurt staging on Vercel with Neon/PostGIS; validate both social flows on both platforms, geocoding/maps, migrations, free quotas, Workflow consumer/crash recovery, redaction and real push. Implement encrypted weekly/pre-migration local exports and complete a private restore/ledger drill.
 - Distribute the signed Android APK (no store publication; iOS test versions follow when Apple distribution is funded) and run an invited pilot with personal-account players and hosts, covering English/Italian and representative locations/timezones without restricting global hosting.
 - Record discovery failures, approval problems, accessibility issues, and query performance without collecting movement histories.
+- Apply the [visual design](./design.md): dark blue/violet tokens on every screen, the card-art format picker with bundled, credited artwork and the Fan Content notice in About/legal. Refresh the user guide screenshots.
 
 **Complete when:** critical defects are resolved, backup/ledger restore and rollback are rehearsed, moderation and the isolated demo are usable, and pilot users organize sessions without developer intervention. Store-access acceptance remains a release gate with recorded evidence.
 
