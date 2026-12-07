@@ -42,7 +42,7 @@ The format snapshot of the session is used only to suggest these defaults. Chang
 
 - Every side shows its life in large text, with +1/−1 buttons and ±5 on long press. Poison (0-99) and commander damage per opposing commander (0-99) are secondary counters on the same tile.
 - The app applies a change on screen immediately and sends the pending changes in one batch after a short pause (about 600 ms) or when leaving the screen. Each batch carries a client-generated UUIDv7 `operationId`; the server applies it once, so a retry after a lost connection never counts a change twice.
-- Changes are deltas, so two devices changing different sides, or the same side, add up correctly without conflicts. Life can go below zero (range −999 to 9,999). Reaching 0 life, 10 poison or 21 commander damage from one commander shows a suggestion "This side may have lost", never an automatic result.
+- Changes are deltas, so two devices changing different sides, or the same side, add up correctly without conflicts. Life can go below zero (range −999 to 9,999). Commander damage does not change life by itself: the app sends the matching life change in the same batch, so a correction of either stays possible. Reaching 0 life, 10 poison or 21 commander damage from one commander shows a suggestion "This side may have lost", never an automatic result.
 - There is no live sync between devices: another device shows the new totals when it opens the game or taps refresh (no polling, as for the rest of the app). The guide recommends one shared scorekeeper device per table; any player can take over at any time.
 - A game can be undone step by step on the device that made the changes, until the batch is sent; after that a correction is a new opposite change.
 
@@ -79,7 +79,7 @@ All routes are under `/v1`, require a completed account and follow the [contract
 
 | Method and route | Purpose |
 | --- | --- |
-| `GET /sessions/:id/games` | Games with sides, members and counters, the guest list and the session summary. `Cache-Control: private, no-store` |
+| `GET /sessions/:id/games` | Games with sides, members and counters, the guest list, the people who can be put on a side, the suggested defaults (`startingLife`, `commanderDamage`, `teamSize`), `canChange` and the session summary. `Cache-Control: private, no-store` |
 | `POST /sessions/:id/games` | Create a game with its sides and members, starting life and counters. Requires a UUIDv7 `Idempotency-Key` |
 | `GET /sessions/:id/games/:gameId` | One game, for refresh |
 | `POST /sessions/:id/games/:gameId/adjustments` | Apply a batch `{ operationId, changes: [{ sideId, kind: life \| poison \| commander, sourceMemberId?, delta }] }` (1-20 changes, delta −999 to 999). Replaying the same `operationId` returns the current game without applying it again |
