@@ -47,10 +47,12 @@ The scheduled maintenance run also needs the Apple variables and `AUTH_CREDENTIA
 | --- | --- |
 | Google on Android | Local Expo module (`modules/google-credential-sign-in` in the app repository) over Android Credential Manager (`androidx.credentials` 1.6.0 + `googleid` 1.1.1, the newest release compatible with the Kotlin 2.2 toolchain of Expo SDK 58), "Sign in with Google" with the server client ID and the transaction nonce; returns only the ID token. Chosen on 2 December 2026 instead of `@react-native-google-signin/google-signin`: its free version relies on Google's deprecated legacy Android Sign-In SDK without nonce support, and its Credential Manager version is paid |
 | Google on iOS | Added with iOS distribution (Google Sign-In iOS SDK with nonce, server client ID and an iOS OAuth client); the app reports the platform as unsupported until then |
+| Google on web | Google Identity Services in the browser with the Web client ID and the transaction nonce; the ID token goes through the same exchange with `platform: "web"`. The web origin is listed in the Web client's authorized JavaScript origins ([Web target](./web.md)) |
+| Apple on web | Unavailable until Apple is enabled; then Sign in with Apple JS with the environment's Services ID |
 | Apple on iOS | `expo-apple-authentication`, with a server-issued nonce and server-side token/code verification |
 | Apple on Android | Apple authorization-code browser flow opened with `expo-web-browser`; HTTPS `POST /v1/auth/apple/callback` on the stable API hostname, followed by a verified app return |
 | Server verification | `jose` for every provider and for application JWTs: provider JWKS (Google, Apple), RS256 only, issuer allowlist with normalized spelling, audience, expiry, and the nonce compared by hash in constant time. Exchange codes at provider HTTPS endpoints when a flow needs them; verify state and PKCE where supported. `jose` replaces `google-auth-library` so one ESM-native verifier serves both providers and tests can inject controlled key sets through dependency injection without any configuration bypass |
-| Device secrets | `expo-secure-store` for refresh credentials; access token in memory. No tokens in ordinary query persistence, AsyncStorage, URLs, or logs |
+| Device secrets | `expo-secure-store` for refresh credentials; access token in memory. No tokens in ordinary query persistence, AsyncStorage, URLs, or logs. On web the refresh token is kept in `localStorage` under the conditions in [Web target](./web.md#platform-differences) |
 | Application identifiers | Production bundle/package `com.alessandroferraridev.magicsessionplanner`; staging adds `.staging`. Production scheme `magicsessionplanner`, staging `magicsessionplanner-staging` |
 | Apple service identifiers | Production `com.alessandroferraridev.magicsessionplanner.web`; staging adds `.staging`. Group each service with its environment's primary Apple App ID |
 
@@ -62,7 +64,7 @@ Provisioned Google OAuth clients (2 December 2026, Google Cloud project in Testi
 
 | Client | Type | Value / binding | Used by |
 | --- | --- | --- | --- |
-| Server | Web application (no redirect URIs) | `634233870593-r93muhptrnrjuolfp2f2emt9g20fstpq.apps.googleusercontent.com` | API audience check (`GOOGLE_WEB_CLIENT_ID`, set on `msp-api-staging`) and the app's `webClientId` |
+| Server | Web application (no redirect URIs; authorized JavaScript origins: the web app hostnames) | `634233870593-r93muhptrnrjuolfp2f2emt9g20fstpq.apps.googleusercontent.com` | API audience check (`GOOGLE_WEB_CLIENT_ID`, set on `msp-api-staging`) and the app's `webClientId` |
 | Android staging | Android | package `com.alessandroferraridev.magicsessionplanner.staging`, release certificate SHA-1 `6E:BF:A1:AF:A5:16:AB:FC:9B:7C:E4:BE:9B:D2:9A:4C:A4:77:03:18` | Google Play services authorizes the signed APK; not referenced in code |
 
 A production Android client (base package) and an iOS client are added when those builds are distributed. Testing status limits sign-in to listed test users (at most 100), which suits the invited pilot; production publishing status needs Google's review first.

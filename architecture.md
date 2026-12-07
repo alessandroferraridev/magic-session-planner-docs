@@ -6,7 +6,7 @@ Use a NestJS modular monolith backed by PostgreSQL with PostGIS, and a React Nat
 
 | Area | Choice | Purpose |
 | --- | --- | --- |
-| Mobile | React Native, Expo, TypeScript, Expo Router | iOS and Android app with shared navigation and builds |
+| Mobile and web | React Native, Expo, TypeScript, Expo Router, React Native Web | iOS, Android and web app with shared navigation and builds; web specifics in [Web target](./web.md) |
 | Device location | Expo Location | Foreground permission handling and one-time position lookup |
 | Server state | TanStack Query | Fetching, invalidation, pagination, and mutation feedback |
 | Forms | React Hook Form and Zod | Client input validation and useful field errors |
@@ -49,6 +49,7 @@ NestJS verifies Google/Apple credentials and owns internal users, authorization 
 - `Formats`: versioned definitions/profiles, normalized alias search, compatible declarative settings, suggestions and public non-personal catalogue snapshots.
 - `Sessions`: drafts, format snapshots, group/team/role plans, editable host participation, versioned updates, publishing, cancellation and lifecycle jobs.
 - `Participation`: requests requiring host approval, optional approved host membership, withdrawal, and capacity transactions.
+- `Scoreboard`: session guests, games, sides, idempotent counter adjustments, results and the computed summary ([Session games and scoreboard](./scoreboard.md)); no notifications or workflow events.
 - `Discovery`: canonical city-level filtering/ranking and pagination, with no distance labels in public responses.
 - `Moderation`: basic reports and operator actions before public launch.
 - `Notifications`: initial inbox snapshot, device tokens, preferences, versioned UI event payloads, event-triggered push dispatch, and receipt handling.
@@ -64,7 +65,7 @@ The selected Vercel Workflow/Nest adapter executes durable commands and schedule
 
 ## Mobile modules
 
-Organize code by authentication, discovery, sessions, hosting, participation, and profile. Keep navigation routes small and place API access, secure token storage, and location services behind shared adapters.
+Organize code by authentication, discovery, sessions, hosting, participation, scoreboard, and profile. Platform-specific code (secure storage, sign-in, location, date inputs) lives in `.native.ts`/`.web.ts` adapters behind the same interface. Keep navigation routes small and place API access, secure token storage, and location services behind shared adapters.
 
 The API is authoritative for capacity and membership. Mobile adapters implement the [notification/cache contract](./delivery-and-recovery.md#notification-contract); an optimistic UI never confirms a seat before server approval. Precise locations stay in memory only, with cleanup on access loss or logout.
 

@@ -10,6 +10,8 @@ Use separate Vercel projects for staging and production, with separate Neon proj
 
 Provisioned on 1 December 2026 (free plans, no billing): Vercel projects `msp-api-staging` (production branch `dev`, public hostname `msp-api-staging.vercel.app`) and `msp-api-production` (production branch `main`), both `fra1` with previews disabled; Neon projects `msp-staging` and `msp-production` in `aws-eu-central-1` running PostgreSQL 18 with PostGIS 3.6. Local and CI databases use the same major versions. Runtime variables live in each Vercel project; direct migration URLs live in GitHub Environments and are used only by the manual migration workflow.
 
+Web app (decided 7 December 2026): Vercel project `msp-web-staging` builds the app repository's `dev` branch as a static export in `fra1`, with previews disabled; `msp-web-production` from `main` is created with the pilot and stays disabled like the production API. The staging API allows the web origin through `WEB_ALLOWED_ORIGINS`. Details in [Web target](./web.md).
+
 Production delivery is off until the pilot (decided 3 December 2026): the API `vercel.json` sets `git.deploymentEnabled.main: false`, so merges and release tags on `main` do not deploy `msp-api-production`. That project has never been deployed, and `msp-production` has no migrations yet. Enabling it is a pilot task (roadmap step 6): configure the production variables and keys (including Geoapify), take the pre-migration export, run the migrations through the manual workflow, remove the setting and smoke-test.
 
 Geocoding configuration: the API reads `GEOAPIFY_API_KEY` (Geoapify Free, no billing method) from each Vercel project. Without a key the address lookup and venue saving answer `503 GEOCODING_UNAVAILABLE`; nothing falls back to a paid provider. Create the key in a free Geoapify account, restrict it to the API's server use, store it only as a Vercel environment variable (never in the repositories or the app) and redeploy. CI, HTTP E2E and the device E2E server use controlled fixture geocoders and never call Geoapify.
@@ -21,6 +23,7 @@ Durable command, notification and scheduled-job execution is specified in [Deliv
 | Service | Accepted choice and boundary |
 | --- | --- |
 | API | Vercel Hobby, personal/non-commercial use only; separate staging/production projects and supplied HTTPS hostnames |
+| Web app | Vercel Hobby static hosting of the Expo web export; separate staging/production projects, no paid add-ons or custom domain |
 | Database | Neon Free PostgreSQL/PostGIS, separate staging/production projects; pooled application connection, direct controlled migrations and scale-to-zero |
 | Event execution | Vercel Workflow SDK with `@workflow/nest`, using included Hobby Workflows/Queues/Functions; no separate broker or notification polling |
 | Push | Expo push service with FCM credentials (APNs when iOS distribution is funded); best-effort delivery and an authoritative PostgreSQL inbox |
@@ -73,6 +76,7 @@ These are adopted product limits, not statutory durations or a worldwide complia
 | Session/participation history | 90 days after end/cancellation | Delete personal history; no indefinite movement analytics |
 | Session format snapshots and assignments | Same session/account retention as their owner | Rules/custom text and team/role IDs contain no precise location; remove personal assignment links with history/deletion |
 | Non-personal format revisions / private suggestions | Revisions retained / unresolved suggestions expire at 90 days from submission, resolved suggestions purged within 90 days | Earlier account deletion removes suggestion identity/content; do not turn submissions into unmoderated global entries |
+| Session games, guests and scoreboard | Same as session history (90 days after end/cancellation); adjustment receipts 30 days after the session end | Guest names are visible only to the session's players; account deletion redacts the member name to "Deleted player" |
 | Exact session address/map and prior revisions | 7 days after end/cancellation | Deny access at completion/cancellation; purge all precise revisions separately from city-level history |
 | In-app notification | 90 days from creation | Paginated inbox, no precise address; earlier deletion applies |
 | Successful delivery payload | Maximum 7 days after completion | Minimal IDs/outcomes; no precise location |

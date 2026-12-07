@@ -40,7 +40,6 @@ Canonical codes below are stable and independent of translated display labels. D
 | vintage | [Vintage](https://magic.wizards.com/en/formats/vintage) | 60+, banned and restricted lists; restricted cards differ from banned cards |
 | pauper | [Pauper](https://magic.wizards.com/en/formats/pauper) | 60+, qualifying common printings and its own bans; Arena Historic Pauper is not this same legal pool |
 | commander | [Commander / EDH](https://magic.wizards.com/en/formats/commander) | 100 total, commander/color identity and singleton exceptions; multiplayer intent and declared power expectation |
-| standard-brawl | [Standard Brawl](https://wpn.wizards.com/en/news/brawl-quick-guide-magics-new-format) | 60 total and Standard pool; select paper/Arena profile explicitly, not the 100-card Arena Brawl entry |
 | oathbreaker | [Oathbreaker](https://oathbreakermtg.org/rules/) | 60 total including planeswalker and signature spell; singleton/color identity and its own list, 20 starting life |
 | freeform | [Freeform / kitchen-table](https://magic.wizards.com/en/formats/freeform) | Declared pool, deck rules and multiplayer agreement; never label it as sanctioned deck validation |
 
@@ -124,19 +123,19 @@ Reviewed summary references above were checked on 27 November 2026. Regional Hig
 | alchemy | [Alchemy](https://magic.wizards.com/en/mtgarena/alchemy) | Arena client/account and declared current rules reference; digital cards are not silently presented as paper-compatible |
 | historic | [Historic](https://magic.wizards.com/en/formats/historic) | Arena-specific pool and current list/client behavior |
 | timeless | [Timeless](https://magic.wizards.com/en/formats/timeless) | Arena pool with its restricted-list policy, not Legacy or Vintage |
-| arena-brawl | [Brawl / formerly Historic Brawl](https://magic.wizards.com/en/formats/brawl) | Arena's 100-card, 25-life profile; distinct from Standard Brawl |
-| arena-competitive-brawl | [Competitive Brawl](https://magic.wizards.com/en/news/mtg-arena/state-of-the-formats-2026) | Separate digital rules/list profile; unlike cEDH intent, it must not be collapsed into the other Brawl list |
 | mtgo-commander-1v1 | [Commander 1v1](https://magic.wizards.com/en/formats/commander-1v1) | MTGO-specific 1v1 entry and current list; never alias to the Duel Commander committee's rules |
 | momir-basic | [Momir Basic](https://magic.wizards.com/en/formats/momir-basic) | MTGO/avatar/client requirements; no physical client emulation |
 | digital-custom | Other client/community/event formats | Exact client, current event/direct-challenge availability and supplied rules reference; covers Penny Dreadful and temporary Arena variants without claiming every queue is permanently available |
 
 Standard, Pioneer and suitable Limited recipes can also select a supported device-play profile; a matching name does not prove identical card availability or BO1/BO3 lists. Use the source/client profile rather than copying an entire paper card pool into an Arena promise.
 
-The [September 2026 Arena update](https://magic.wizards.com/en/news/mtg-arena/state-of-the-formats-2026) identifies Explorer as the former Pioneer name, documents Competitive Brawl, and announces Alchemy retirement for 2 February 2027. Record these dated facts as catalogue lifecycle/alias metadata, not timeless rules. Review the announced change before making it effective; do not promise an unavailable queue. A historic reconstruction remains possible under an explicitly declared custom profile.
+The [September 2026 Arena update](https://magic.wizards.com/en/news/mtg-arena/state-of-the-formats-2026) identifies Explorer as the former Pioneer name and announces Alchemy retirement for 2 February 2027. Record these dated facts as catalogue lifecycle/alias metadata, not timeless rules. Review the announced change before making it effective; do not promise an unavailable queue. A historic reconstruction remains possible under an explicitly declared custom profile.
 
 ## Official hub coverage
 
-Every label currently shown by Wizards has a defined organizing path. This is a coverage checklist, not a claim that all labels describe independent deck formats.
+Every label currently shown by Wizards has a defined organizing path, except Brawl. This is a coverage checklist, not a claim that all labels describe independent deck formats.
+
+Brawl is not offered (decision of 7 December 2026): Standard Brawl, Arena Brawl (formerly Historic Brawl) and Competitive Brawl were removed from the catalogue, its aliases and the picker. Searching for Brawl finds no format; a host who still wants to play it can declare it through Custom. Sessions created before the removal keep their immutable format snapshot and render it read-only; editing their format requires choosing another one.
 
 | Hub label | Canonical organizing entry |
 | --- | --- |
@@ -152,7 +151,6 @@ Every label currently shown by Wizards has a defined organizing path. This is a 
 | Timeless | timeless |
 | Commander Limited | commander-draft / commander-box-league / explicitly declared commander-sealed |
 | Pauper | pauper |
-| Brawl | arena-brawl or explicitly selected standard-brawl |
 | Conspiracy | conspiracy-draft |
 | Two-Headed Giant | two-headed-giant recipe with base pool/preparation |
 | Legacy | legacy |
@@ -223,7 +221,7 @@ The public discovery card shows a compact format/variant/medium/intent label, to
 
 `custom` and host-declared templates are available at launch. Require a moderated 2-80 character label, base/pool description, deck/duplicate/commander/points rules where relevant, human layout, source/authority label or explicit house agreement, logistics and a bounded summary of deviations. Unknown metadata never becomes a guessed Standard/Commander profile. Do not allow free text to create global catalogue codes or override validation, location privacy, account scope or pilot limits.
 
-Aliases normalize case/Unicode for search, but ambiguous names prompt a real choice: Brawl asks Standard/Arena/Competitive; Highlander asks the authority; Commander 1v1 asks Duel/MTGO/house rules. EDH resolves to Commander. cEDH suggests competitive Commander metadata. Historic Brawl resolves to Arena Brawl; Explorer is a dated former Arena Pioneer name, not a second current card pool. A user may deliberately record an older reconstruction under a historical/custom profile with its original date.
+Aliases normalize case/Unicode for search, but ambiguous names prompt a real choice: Highlander asks the authority; Commander 1v1 asks Duel/MTGO/house rules. EDH resolves to Commander. cEDH suggests competitive Commander metadata. Explorer is a dated former Arena Pioneer name, not a second current card pool. A user may deliberately record an older reconstruction under a historical/custom profile with its original date.
 
 A host can submit a format-catalogue suggestion with name, plain-text source/authority reference and rationale. States are pending/reviewing/accepted/rejected/expired; unresolved suggestions expire after 90 days from submission and operators review them during weekly catalogue upkeep. Suggestions are private to the operator, moderated and bounded; submitting one is not required to publish a valid custom session. Operator review creates a versioned catalogue change, tests alias collisions and translates labels before promotion. Every invented community variant is therefore representable without waiting for a mobile release or pretending the seed list is exhaustive.
 
@@ -283,16 +281,16 @@ Team Sealed gathering:
 }
 ```
 
-Device-play Brawl gathering:
+Device-play Historic gathering:
 
 ```json
 {
   "capacity": 4,
   "hostParticipates": true,
   "formatSelection": {
-    "formatCode": "arena-brawl",
+    "formatCode": "historic",
     "formatRevision": "2026-11-27.1",
-    "profileCode": "arena-brawl-100",
+    "profileCode": "historic-arena",
     "schemaVersion": 1,
     "medium": "device-play",
     "playIntent": "casual",

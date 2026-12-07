@@ -47,6 +47,7 @@ Implement this during the initial backend scaffold; this specification does not 
 | Notification | UUID, recipient ID/inbox revision, event ID, optional session ID, aggregate ID/version, type, safe payload, created at, read at | Unique recipient and event; no precise location or credentials in the payload |
 | PushDevice | UUID, user ID, installation ID, provider token, platform, enabled state, last seen | Credentials protected; revoke association on logout and disable invalid tokens |
 | DeliveryEvent | Event ID, operation ID, recipient IDs, safe payload, delivery state and retry metadata | Durable event-triggered delivery; no periodic notification-table polling |
+| SessionGuest, SessionGame, GameSide, GameSideMember, CommanderDamage, GameAdjustment | Session games and scoreboard | Defined in [Session games and scoreboard](./scoreboard.md#data-model) |
 
 Use foreign keys and indexes on session start time, host, lifecycle, participation session and status, and notification recipient and event. Add a unique constraint on participation `(session_id, user_id)` and a GiST index on canonical city discovery points. Database checks cover capacity bounds and time ordering.
 
@@ -97,7 +98,7 @@ Protected location reads require an active caller/account, available host, publi
 
 [Formats and session configuration](./formats.md) owns the complete catalogue and semantic rules. Session create/edit DTOs accept a typed `formatSelection`: formatCode/revision, profileCode, schemaVersion, pinned base/modifier references when required, medium, playIntent, gamePlan, settings/logistics and any moderated host-declared rules. Resolve only known catalogue/profile revisions, validate their declarative conditional fields and store an immutable sanitized SessionFormat snapshot. A literal format string or a client-supplied rules schema is not sufficient. Preserve historical revision reads and support safe readonly rendering on older clients; return `409 FORMAT_PROFILE_CHANGED` or `422 UNSUPPORTED_FORMAT_SCHEMA` with an explicit picker/update action when edits cannot be represented.
 
-Canonical entries include all current official hub labels, the named community/historical templates and Custom. Search aliases can return multiple disambiguation choices and suggested settings: EDH maps to Commander; cEDH maps to Commander/competitive; Brawl and Commander 1v1 cannot silently select a different rules authority/client. Definition status/review state and client availability are separate fields. New current-client events cannot use a known-unavailable profile without an explicit supported historical/house reconstruction.
+Canonical entries include all current official hub labels, the named community/historical templates and Custom. Search aliases can return multiple disambiguation choices and suggested settings: EDH maps to Commander; cEDH maps to Commander/competitive; Highlander and Commander 1v1 cannot silently select a different rules authority/client. Definition status/review state and client availability are separate fields. New current-client events cannot use a known-unavailable profile without an explicit supported historical/house reconstruction.
 
 A session card returns a compact formatSummary with primary/base codes, definition/profile revisions, localized display label, modifier codes, medium, intent and any compatible bracket label. Full non-location setup is available in authenticated ordinary detail before approval. Discovery matches primary/base/family/modifier identities with OR within each selected facet and AND across different facets, plus medium/intent filters. Custom labels participate in a bounded name query; a custom label never becomes a global code. A catalogue source reference contains no venue/user location.
 
@@ -202,6 +203,7 @@ Authentication and completed onboarding are required for product routes; profile
 | `PUT /me/push-devices/:installationId` | Register or update the current authenticated installation's push token and preferences |
 | `DELETE /me/push-devices/:installationId` | Revoke the current user's installation token association |
 | `POST /reports` | Report a session or player for operator review |
+| `GET/POST /sessions/:id/games`, `GET/PATCH /sessions/:id/games/:gameId`, `POST /sessions/:id/games/:gameId/adjustments`, `POST/PATCH/DELETE /sessions/:id/guests[/:guestId]` | Session games, guests and scoreboard for the host and approved participants; contract in [Session games and scoreboard](./scoreboard.md#api) |
 | `GET /health/live` and `GET /health/ready` | Public minimal service status; detailed diagnostics restricted |
 
 Use the restricted operator CLI for report review, account disable and unsafe-session cancellation, with audited actor/reason/time. Do not expose a public admin role assignment or build an admin UI in the MVP.
