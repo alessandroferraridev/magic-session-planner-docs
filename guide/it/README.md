@@ -25,7 +25,7 @@ Conferma di avere almeno 18 anni, accetta i termini e le regole della community 
 La barra in fondo allo schermo ha quattro schede:
 
 - **Cerca**: le partite vicino a te. L'app si apre qui.
-- **Le mie partite**: le partite che organizzi, bozze comprese.
+- **Le mie partite**: le notifiche, le partite che organizzi (bozze comprese), quelle in cui hai un posto e le richieste in attesa di approvazione.
 - **Organizza**: crea una nuova partita.
 - **Profilo**: i tuoi luoghi e le impostazioni.
 
@@ -58,7 +58,10 @@ Se rifiuti il permesso di posizione, l'app spiega come attivarlo: **Apri imposta
 - **Metodi di accesso**: gli account con cui puoi entrare. Con un solo metodo, perdere l'accesso a quell'account significa perdere l'accesso all'app: quando sarà disponibile un secondo metodo (Accedi con Apple) potrai collegarlo da qui.
 - **Dispositivi connessi**: tutti i dispositivi su cui hai effettuato l'accesso, con l'ultimo utilizzo. Da qui puoi disconnettere un dispositivo smarrito.
 - **Esci** chiude la sessione su questo dispositivo; **Esci da tutti i dispositivi** la chiude su tutti.
-- **Stato del server**, in fondo, indica se il servizio è raggiungibile.
+- **Notifiche**: attiva o disattiva le notifiche push su questo dispositivo (vedi la sezione 10).
+- **Utenti bloccati**: le persone che hai bloccato (vedi la sezione 12).
+- **Stato del server** indica se il servizio è raggiungibile.
+- **Elimina account**, in fondo, vedi la sezione 12.
 
 Rientrando con lo stesso account ritrovi lo stesso profilo.
 
@@ -94,3 +97,43 @@ In alto, una timeline mostra a che punto è la partita: **Bozza** → **Pubblica
 ![Partita pubblicata](../images/09-published.png)
 
 Dopo la pubblicazione, **La tua partita è online** lo conferma: i giocatori vicini ora la trovano in **Cerca**. **Mostra indirizzo esatto** mostra l'indirizzo a te, **Annulla partita** annulla la partita. Tutte le tue partite sono nella scheda **Le mie partite**.
+
+## 9. Partecipa a una partita
+
+![In attesa dell'organizzatore](../images/13-seat-requested.png)
+
+Apri una partita da **Cerca** e tocca **Chiedi un posto** in **Il tuo posto**. Se la partita ha più tavoli, squadre o ruoli puoi dire dove vorresti giocare; è solo una preferenza. L'organizzatore approva ogni giocatore: fino ad allora la richiesta non occupa un posto, come ricorda **In attesa dell'organizzatore**. **Ritira la richiesta** la annulla quando vuoi.
+
+![Richieste per l'organizzatore](../images/14-requests.png)
+
+Se organizzi, apri la partita: **Richieste** elenca chi ha chiesto di partecipare. **Approva** dà un posto al giocatore, **Rifiuta** lo declina. Con più tavoli, squadre o ruoli, **Assegna a** sceglie dove siede il giocatore, partendo dalla sua preferenza. Quando la partita è piena, libera un posto prima di approvare altri giocatori. **Giocatori** elenca chi ha un posto.
+
+![Hai un posto](../images/15-seat-approved.png)
+
+Dopo l'approvazione, **Hai un posto**: ora vedi l'indirizzo esatto e puoi aprirlo con **Apri in Mappe**. Se non puoi venire, **Lascia la partita** libera il posto; l'indirizzo torna subito nascosto. In **Le mie partite**, **Giochi** elenca i tuoi posti e **In attesa di approvazione** le tue richieste.
+
+A volte il server accetta una richiesta ma ha bisogno di un momento: compare **In corso**. L'app non continua a controllare da sola; tocca **Controlla il risultato** quando vuoi. Se passa troppo tempo mostra **Esito sconosciuto**: controlla il risultato prima di riprovare.
+
+## 10. Notifiche
+
+**Notifiche**, in cima a **Le mie partite**, elenca richieste, approvazioni, richieste rifiutate, giocatori che hanno lasciato, partite modificate e annullate. La scheda **Le mie partite** mostra quante sono da leggere. Toccane una per aprire la sua partita; **Mostra le precedenti** carica quelle più vecchie e **Aggiorna** cerca le nuove.
+
+Le notifiche push sono spente finché non le attivi in **Profilo** → **Notifiche**: il telefono chiede il permesso. Se lo rifiuti, l'elenco nell'app funziona comunque. L'app non cerca novità in background: si aggiorna quando la apri, quando ci torni e quando tocchi **Aggiorna**. Le notifiche push non sono disponibili nella versione web.
+
+## 11. Tieni il punteggio
+
+![Segnapunti](../images/11-scoreboard.png)
+
+Nel dettaglio di una partita, **Partite** tiene il punteggio al tavolo, per l'organizzatore e i giocatori approvati. **Nuova partita** chiede chi gioca (aggiungi un **ospite** per chi non ha l'app), se ognuno gioca per sé o in squadre da due, i punti vita iniziali e se contare il danno da comandante. Poi **Inizia la partita**.
+
+Ogni lato ha i suoi punti vita con **−1** e **+1**, il veleno e, in Commander, il danno di ogni comandante. Le modifiche si salvano a piccoli gruppi: **Salvato** le conferma, **Non ancora salvato** indica che aspettano la connessione e si reinviano con **Riprova**. Gli altri vedono il punteggio dopo **Aggiorna**: un solo dispositivo condiviso per tavolo lo tiene in un posto. **Termina partita** registra il vincitore o la classifica, un pareggio o una partita annullata; **Riapri la partita** corregge un risultato.
+
+![Riepilogo della sessione](../images/12-games-summary.png)
+
+L'elenco mostra ogni partita con il risultato, e **Riepilogo della sessione** conta vittorie, partite giocate e posizione media di ogni persona. Le partite si possono modificare fino a 24 ore dopo la fine della sessione.
+
+## 12. Sicurezza e account
+
+In una partita pubblicata, **Sicurezza** ti permette di bloccare l'organizzatore o un altro giocatore approvato. Bloccare chiude subito le partite in comune e nasconde le vostre partite a vicenda; nessuno viene informato di chi ha bloccato chi. **Profilo** → **Utenti bloccati** elenca le persone che hai bloccato; **Sblocca** vi permette di rivedere le vostre partite, senza restituire i posti di prima.
+
+**Elimina account**, in fondo al **Profilo**, chiede di confermare con il tuo account Google. Ti disconnette ovunque, annulla le partite che organizzi e libera i tuoi posti; i dati personali vengono cancellati entro 30 giorni. Non si può annullare.

@@ -23,7 +23,7 @@ Confirm you are 18 or older and accept the terms and community rules, then tap *
 The bar at the bottom of the screen has four tabs:
 
 - **Discover**: games near you. The app opens here.
-- **My games**: the games you host, drafts included.
+- **My games**: your notifications, the games you host (drafts included), the games where you have a seat and your requests waiting for approval.
 - **Host**: create a new game.
 - **Profile**: your venues and the settings.
 
@@ -56,7 +56,10 @@ If you refuse the location permission, the app explains how to turn it on: **Ope
 - **Sign-in methods**: the accounts you can use to sign in. With a single method, losing access to that account means losing access to the app: when a second method (Sign in with Apple) becomes available you will be able to link it here.
 - **Signed-in devices**: every device where you are signed in, with when it was last used. Sign out a lost device from here.
 - **Sign out** ends the session on this device; **Sign out everywhere** ends it on every device.
-- **Server status**, at the bottom, shows whether the service is reachable.
+- **Notifications**: turn push notifications on or off for this device (see section 10).
+- **Blocked users**: the people you blocked (see section 12).
+- **Server status** shows whether the service is reachable.
+- **Delete account**, at the bottom, see section 12.
 
 Signing in again with the same account brings back the same profile.
 
@@ -92,3 +95,43 @@ At the top, a timeline shows where the game is: **Draft** → **Published** → 
 ![Published game](../images/09-published.png)
 
 After publishing, **Your game is live** confirms it: players nearby can now find it in **Discover**. **Show exact address** reveals the address to you, and **Cancel game** cancels the game. All your games are in the **My games** tab.
+
+## 9. Join a game
+
+![Waiting for the host](../images/13-seat-requested.png)
+
+Open a game from **Discover** and tap **Request a seat** in **Your seat**. If the game has several tables, teams or roles you can say where you would like to play; it is only a preference. The host approves each player: until then your request holds no seat, and **Waiting for the host** says so. **Withdraw request** cancels it at any time.
+
+![Requests for the host](../images/14-requests.png)
+
+As the host, open the game: **Requests** lists who asked to join. **Approve** gives the player a seat, **Reject** declines. With several tables, teams or roles, **Place at** chooses where the player sits; it starts from their preference. When the game is full, free a seat before approving more players. **Players** lists everyone with a seat.
+
+![You have a seat](../images/15-seat-approved.png)
+
+Once approved, **You have a seat**: you can now see the exact address and open it with **Open in maps**. If you cannot come, **Leave the game** frees your seat; the address is hidden again at once. In **My games**, **Playing** lists your seats and **Waiting for approval** your requests.
+
+Sometimes the server accepts a request but needs a moment: **In progress** appears. The app does not keep checking on its own; tap **Check result** when you want. If too much time passes it shows **Outcome unknown**: check the result before trying again.
+
+## 10. Notifications
+
+**Notifications**, at the top of **My games**, lists requests, approvals, declined requests, players who left, changed and cancelled games. The **My games** tab shows how many are unread. Tap one to open its game; **Show older** loads earlier ones and **Refresh** checks for new ones.
+
+Push notifications are off until you turn them on in **Profile** → **Notifications**: the phone then asks for permission. If you refuse, the in-app list still works. The app does not check for news in the background: it updates when you open it, when you come back to it, and when you tap **Refresh**. Push notifications are not available in the web version.
+
+## 11. Keep score
+
+![Scoreboard](../images/11-scoreboard.png)
+
+In a game's detail, **Games** keeps the score at the table, for the host and the approved players. **New game** asks who is playing (add a **guest** for someone without the app), whether everyone plays on their own or in teams of two, the starting life and whether to track commander damage. Then **Start game**.
+
+Each side has its life with **−1** and **+1**, poison and, in Commander, the damage from each commander. Changes are saved in small batches: **Saved** confirms them, **Not saved yet** means they are waiting for a connection and are sent again with **Retry**. Others see the score after **Refresh**: one shared device per table keeps it in one place. **End game** records the winner or the placements, a draw or a void game; **Reopen game** corrects a result.
+
+![Session summary](../images/12-games-summary.png)
+
+The list shows every game with its result, and **Session summary** counts wins, games played and the average place of each person. Games can be changed until 24 hours after the session ends.
+
+## 12. Safety and your account
+
+In a published game, **Safety** lets you block the host or another approved player. Blocking ends your shared games at once and hides your games from each other; nobody is told who blocked whom. **Profile** → **Blocked users** lists the people you blocked; **Unblock** lets you see each other's games again, without giving back earlier seats.
+
+**Delete account**, at the bottom of **Profile**, asks you to confirm with your Google account. It signs you out everywhere, cancels the games you host and frees your seats; personal data is erased within 30 days. It cannot be undone.

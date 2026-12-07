@@ -112,6 +112,8 @@ Depends on step 4 and the durable-command prototype from step 1.
 
 **Complete when:** two accounts complete approval with safe capacity; the [edge-case scenarios](./testing-strategy.md#edge-case-regression-scenarios) for command outcomes, snapshot ordering, immediate safety effects, blocking, post-start leaving, limits and expired idempotency keys pass without hidden polling.
 
+Progress (7 December 2026): API — seat requests and host decisions with capacity recounted under the session lock (API #22), inbox, sync revisions and `GET /me/snapshot` (#23), durable commands with `Idempotency-Key`, `202` operations and `GET /me/operations/:id` (#24), Expo push devices and bounded delivery (#25), completion generations (#26), blocks with immediate effects (#27) and account deletion (#28). App — Your seat (request, withdraw, leave, optional table/team/role preference), host Requests with Approve/Reject and Place at, Players, Playing and Waiting for approval in My games, In progress / Outcome unknown with an explicit Check result (app #24); entry snapshot, Notifications inbox with unread badge, opt-in push and pushes applied locally without requests (#25); Safety (block host or players), Blocked users, account deletion with a fresh Google proof, the exact address with Open in maps for approved players and the host, cached address dropped when access ends (#26); Approve and Reject stacked full width (#28). Tests: the Maestro flow `two-accounts.yaml` (second test account requests, host approves, player sees the address and leaves) and the Playwright web smoke with two accounts (app #27); the E2E server widens only its own sign-in limit for these runs (API #32). Not yet: an in-app map (the address opens in the maps app), iOS device runs of these flows.
+
 ## Step 5a Remove Brawl from the catalogue
 
 Decided on 7 December 2026. Independent of step 5; delivered first because it is small.
@@ -121,6 +123,8 @@ Decided on 7 December 2026. Independent of step 5; delivered first because it is
 - Update unit, catalogue coverage and HTTP E2E tests: searching Brawl returns no format and no disambiguation.
 
 **Complete when:** neither the API catalogue nor the app picker offers any Brawl entry, the catalogue coverage check passes and an existing Brawl session still opens.
+
+Progress (7 December 2026): done — Brawl removed from the catalogue (API #29) and from the app fixtures with catalogue revision 2026-12-07.1 (app #20).
 
 ## Step 5b Web target
 
@@ -133,6 +137,8 @@ Decided on 7 December 2026. Specification: [Web target](./web.md). Depends on st
 
 **Complete when:** the staging web app on its `vercel.app` hostname signs in with Google, completes onboarding, searches nearby games with the browser position and hosts a game against the staging API; the web smoke passes in CI.
 
+Progress (7 December 2026): done — CORS allow-list and `web` platform (API #30); the app in the browser with web adapters, Google sign-in by full-page redirect and `vercel.json` (app #21); Vercel project `msp-web-staging` from `dev` against the staging API, checked by hand. CI: `Web export` and `Web E2E smoke` (Playwright, Chromium, two accounts against the API E2E server; app #27) are required checks on `dev`.
+
 ## Step 5c Session games and scoreboard
 
 Decided on 7 December 2026. Specification: [Session games and scoreboard](./scoreboard.md). Depends on the step 5 participation API (approved participants); the app screens can start with the host and guests.
@@ -142,6 +148,8 @@ Decided on 7 December 2026. Specification: [Session games and scoreboard](./scor
 - Tests as listed in the specification; update the user guide with screenshots.
 
 **Complete when:** a host and an approved participant play two games in one session, from two devices, with a guest; totals add up without double counting after retries; finishing both games shows the right summary; a withdrawn player loses access.
+
+Progress (7 December 2026): API — guests, games, sides, adjustments with idempotent batches, the computed summary and retention (API #31). App — Games in session detail, New game, Scoreboard with batched saving and "Not saved yet", End game and the summary, on Android and web (app #22); the user guide shows the scoreboard. Covered by API tests and the device and web E2E (one device); the two-device session is a pilot check (step 6).
 
 ## Step 6 Prepare the pilot
 
