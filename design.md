@@ -53,9 +53,9 @@ Typography keeps the existing four sizes and two weights. A headline may use the
 
 The format step becomes a visual picker instead of a list control. It still follows the searchable, progressive flow in [Formats](./formats.md#required-host-fields-and-player-experience).
 
-1. **Search and families.** A search field at the top (aliases such as EDH, cEDH, Brawl work as today), then a horizontal row of family chips: Constructed, Commander, Limited, Cube, Multiplayer, Community, Device play, Custom. The selected chip uses `accent.violet.solid`.
+1. **Search and families.** A search field at the top (aliases such as EDH and cEDH work as today), then a horizontal row of family chips: Constructed, Commander, Limited, Cube, Multiplayer, Community, Device play, Custom. The selected chip uses `accent.violet.solid`.
 2. **Art tiles.** Below, a two-column grid of tiles (one column with large text sizes). Each tile shows a cropped Magic artwork filling the tile, a dark gradient scrim on the lower half, the format name, a one-line hint (for example "100 cards · usually 4 players") and the artist credit in small text. Popular formats in the chosen family come first; the full family list follows.
-3. **Selection.** Tapping a tile selects it: gradient border, `glow.violet`, a check badge in the corner. The bottom action becomes "Continue with Commander". Disambiguation (Brawl, Highlander, Commander 1v1) opens a small sheet of art tiles for the variants.
+3. **Selection.** Tapping a tile selects it: gradient border, `glow.violet`, a check badge in the corner. The bottom action becomes "Continue with Commander". Disambiguation (Highlander, Commander 1v1) opens a small sheet of art tiles for the variants.
 4. **Selected summary.** After selection the form shows a compact banner with the same art, the format name and "Change format", replacing the current icon card.
 5. **Custom.** Custom and host-declared formats use an abstract violet/blue gradient tile with an icon instead of card art.
 

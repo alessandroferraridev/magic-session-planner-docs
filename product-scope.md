@@ -14,7 +14,8 @@ Everyone who completes the required personal-profile onboarding can host. Venue 
 - Anyone with a personal profile can host. Profiles represent individuals; store or organization accounts and business hosting features are outside scope.
 - At creation, the host chooses whether to play or only provide the table. Playing is selected by default. A playing host occupies one seat; a host who only provides the table occupies none. A four-player session therefore begins with three or four available seats respectively.
 - Authentication uses Google and Apple only; Apple is implemented-ready but disabled until the Apple Developer Program is funded (see [Authentication](./authentication.md#provider-availability)). NestJS owns internal profiles and application sessions; there is no local username/password, email login, or local account-recovery system. Public display name is separate from provider identity.
-- The app targets iOS and Android through Expo. The first distribution is an Android APK installed directly by invited testers, without store publication; iOS keeps compiling and running its simulator tests until Apple distribution is funded.
+- The app targets iOS, Android and the web through Expo. The first distribution is an Android APK installed directly by invited testers, without store publication, plus the web version on Vercel ([Web target](./web.md)); iOS keeps compiling and running its simulator tests until Apple distribution is funded.
+- A session can hold several games; each game has its own scoreboard (life, poison, commander damage, then the winner or placements) and the session shows a summary of wins. The host, approved participants and named guests can be players; the host and approved participants keep it. The rules are in [Session games and scoreboard](./scoreboard.md).
 - Session hosting and discovery are available globally, without a launch-country or region restriction.
 - Nearby discovery uses the current device position. The discovery list and unapproved session detail expose only the city; an approved participant sees the exact location and map in session detail. Hosts can inspect their own exact locations.
 - In-app and push notifications are required in the MVP. Fetch once on app entry and update the UI from push payloads without timed polling or a new read for every notification.
@@ -28,7 +29,7 @@ All formats are in scope for session planning from the first release: official e
 
 - Use versioned catalogue identities/profiles with aliases and immutable session rule snapshots. Unknown named formats use the moderated Custom/host-declared path; they do not require arbitrary global database codes. Support every family at launch rather than postponing non-Commander formats.
 - The app uses foreground location only.
-- Account access is required to browse and participate. Payments, chat, competitive matchmaking, deck management, ratings, and tournament brackets are outside the MVP.
+- Account access is required to browse and participate. Payments, chat, competitive matchmaking, deck management, ratings, and tournament brackets are outside the MVP. The session scoreboard is a table aid within one session, not a rating or a ranking across sessions.
 
 ## Global availability and interface languages
 
@@ -121,6 +122,7 @@ Offer Try demo on the signed-out screen in both languages. A permanent Demo / fi
 8. In-app notifications, push permission/preferences, command outcomes and authorized navigation from notification taps.
 9. Report/block controls, an owned block list and a signed-out fictional demo with reset/exit.
 10. Format catalogue/help, conditional setup and host-only group/team/role assignment, with reviewed/historical/house labels visible before joining.
+11. Session games: game list and summary, new game with guests and teams, the scoreboard and the end-of-game result.
 
 ## MVP acceptance criteria
 
