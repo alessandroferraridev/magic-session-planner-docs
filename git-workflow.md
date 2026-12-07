@@ -48,7 +48,7 @@ Required status checks on `dev` (added on 1 December 2026, GitHub Actions app, n
 | Repository | Required checks |
 | --- | --- |
 | API | `Lint, typecheck, build, OpenAPI`, `Unit tests`, `Integration tests`, `HTTP E2E tests`, `Coverage gates`, `Format catalogue coverage` |
-| App | `Lint, typecheck, bundle`, `Unit tests`, `Integration tests`, `Coverage gates`, `Android E2E smoke` |
+| App | `Lint, typecheck, bundle`, `Unit tests`, `Integration tests`, `Coverage gates`, `Android E2E smoke`, `Web export`, `Web E2E smoke` |
 
 `iOS E2E smoke` takes about an hour on the free Intel macOS runners, so it does not run on pull requests: it runs on `dev` when native configuration or dependencies change (`app.json`, `app.config.ts`, `package*.json`, `modules/`, `plugins/`, the iOS workflow) and on demand (`gh workflow run e2e-ios.yml --ref <branch> -f api_ref=dev`). It is not required; a failure on `dev` is fixed in a follow-up pull request. Keep one open pull request per change area so fixes are not split across branches that each wait on long pipelines. The documentation repository has no CI yet. Checks on `main`, release candidate deployments and commit signing are configured when their supporting setup exists.
 

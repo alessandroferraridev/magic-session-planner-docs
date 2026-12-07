@@ -33,7 +33,7 @@ Decided on 7 December 2026: the app also runs in the browser, built from the sam
 
 ## Tests and CI
 
-- App CI adds a `Web export` job (the static export must build) to the required checks on `dev` once operational.
+- App CI: `Web export` (the static export must build) and `Web E2E smoke` are required checks on `dev`.
 - Web E2E uses Playwright against the static export and the API E2E server (the same controlled Google test token as the device E2E build): sign-in, discovery with a mocked browser position, hosting and a scoreboard game. It runs on Linux runners with Chromium only.
 - Unit/integration suites cover the web branches of storage, sign-in and date inputs.
 
