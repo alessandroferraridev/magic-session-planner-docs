@@ -112,15 +112,47 @@ Depends on step 4 and the durable-command prototype from step 1.
 
 **Complete when:** two accounts complete approval with safe capacity; the [edge-case scenarios](./testing-strategy.md#edge-case-regression-scenarios) for command outcomes, snapshot ordering, immediate safety effects, blocking, post-start leaving, limits and expired idempotency keys pass without hidden polling.
 
+## Step 5a Remove Brawl from the catalogue
+
+Decided on 7 December 2026. Independent of step 5; delivered first because it is small.
+
+- API: remove `standard-brawl`, `arena-brawl` and `arena-competitive-brawl`, their profiles, the Brawl and Historic Brawl aliases and the Brawl search group; publish a new catalogue revision. Keep reading existing session snapshots that reference them (read-only render; a format edit needs another choice).
+- App: remove Brawl test fixtures and any Brawl-specific picker handling; regenerate the API client.
+- Update unit, catalogue coverage and HTTP E2E tests: searching Brawl returns no format and no disambiguation.
+
+**Complete when:** neither the API catalogue nor the app picker offers any Brawl entry, the catalogue coverage check passes and an existing Brawl session still opens.
+
+## Step 5b Web target
+
+Decided on 7 December 2026. Specification: [Web target](./web.md). Depends on steps 2-4; can run alongside step 5.
+
+- API: CORS allow-list from `WEB_ALLOWED_ORIGINS`; `web` platform in auth start/exchange and in `GET /auth/providers`.
+- App: enable the `web` platform (React Native Web, React DOM, single-page output); web adapters for token storage, installation ID, Google Identity Services sign-in, browser geolocation and date/time inputs; centred layout on wide screens; `vercel.json` with SPA rewrites and security headers.
+- CI: `Web export` job and a Playwright web smoke against the API E2E server.
+- Provisioning: Vercel project `msp-web-staging` from `dev`, the web origin in the Google Web client, `WEB_ALLOWED_ORIGINS` on the staging API.
+
+**Complete when:** the staging web app on its `vercel.app` hostname signs in with Google, completes onboarding, searches nearby games with the browser position and hosts a game against the staging API; the web smoke passes in CI.
+
+## Step 5c Session games and scoreboard
+
+Decided on 7 December 2026. Specification: [Session games and scoreboard](./scoreboard.md). Depends on the step 5 participation API (approved participants); the app screens can start with the host and guests.
+
+- API: migrations for guests, games, sides, members, commander damage and adjustment receipts; the games/guests endpoints with access checks, the change window, limits, idempotent adjustment batches and the computed summary; retention and account-deletion redaction.
+- App: Games section in session detail, New game, Scoreboard and End game screens on Android and web, with batching, offline "Not saved yet" and en/it texts.
+- Tests as listed in the specification; update the user guide with screenshots.
+
+**Complete when:** a host and an approved participant play two games in one session, from two devices, with a guest; totals add up without double counting after retries; finishing both games shows the right summary; a withdrawn player loses access.
+
 ## Step 6 Prepare the pilot
 
-Depends on steps 1 through 5.
+Depends on steps 1 through 5c.
 
 - Run the scenario matrix in [Testing strategy](./testing-strategy.md#required-scenario-coverage) and collect the evidence required by [Quality and release](./quality-and-release.md), including Android/iOS journeys, real-provider sign-in, push and location denial.
 - Add operator moderation/removal/suspension, urgent/ordinary report triage, private appeals and bilingual terms/privacy/support/deletion pages. Daily bounded cleanup resumes physical DeletionRequests; cancellations/access denial already committed. Build the public signed-out local demo, complete both fictional roles and prove zero external traffic/production credential access.
 - Deploy Frankfurt staging on Vercel with Neon/PostGIS; validate both social flows on both platforms, geocoding/maps, migrations, free quotas, Workflow consumer/crash recovery, redaction and real push. Implement encrypted weekly/pre-migration local exports and complete a private restore/ledger drill.
 - Distribute the signed Android APK (no store publication; iOS test versions follow when Apple distribution is funded) and run an invited pilot with personal-account players and hosts, covering English/Italian and representative locations/timezones without restricting global hosting.
 - Record discovery failures, approval problems, accessibility issues, and query performance without collecting movement histories.
+- Apply the [visual design](./design.md): dark blue/violet tokens on every screen, the card-art format picker with bundled, credited artwork and the Fan Content notice in About/legal. Refresh the user guide screenshots.
 
 **Complete when:** critical defects are resolved, backup/ledger restore and rollback are rehearsed, moderation and the isolated demo are usable, and pilot users organize sessions without developer intervention. Store-access acceptance remains a release gate with recorded evidence.
 
@@ -135,7 +167,7 @@ Depends on pilot results and launch readiness checks.
 - Monitor errors, failed join attempts, empty searches, and latency. Investigate reports through the operator process.
 - Prioritize optional recurring sessions, waitlists, chat and richer moderation using pilot feedback. Maintain/extend catalogue data and custom templates continuously; every format family, maps and push already belong to the first release.
 
-**Complete when:** a player can install the app, use English or Italian, discover or host a real session at a chosen location worldwide, and complete the seat request and approval flow, with support and rollback procedures available.
+**Complete when:** a player can install the app or open the web version, use English or Italian, discover or host a real session at a chosen location worldwide, and complete the seat request and approval flow, with support and rollback procedures available.
 
 ## Dependency overview
 
@@ -146,7 +178,11 @@ flowchart LR
     Identity --> Hosting[3 Session hosting]
     Hosting --> Discovery[4 Nearby discovery]
     Discovery --> Seats[5 Participation]
+    Discovery --> Web[5b Web target]
+    Seats --> Scoreboard[5c Games and scoreboard]
     Seats --> Pilot[6 Pilot]
+    Web --> Pilot
+    Scoreboard --> Pilot
     Pilot --> Release[7 Release]
 ```
 
