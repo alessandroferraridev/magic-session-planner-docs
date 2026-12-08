@@ -61,7 +61,8 @@ Se rifiuti il permesso di posizione, l'app spiega come attivarlo: **Apri imposta
 - **Notifiche**: attiva o disattiva le notifiche push su questo dispositivo (vedi la sezione 10).
 - **Utenti bloccati**: le persone che hai bloccato (vedi la sezione 12).
 - **Stato del server** indica se il servizio è raggiungibile.
-- **Elimina account**, in fondo, vedi la sezione 12.
+- **Elimina account**, vedi la sezione 12.
+- **Informazioni**, in fondo: l'avviso Fan Content e la provenienza delle immagini dei formati.
 
 Rientrando con lo stesso account ritrovi lo stesso profilo.
 
@@ -75,14 +76,15 @@ In entrambi i casi l'indirizzo esatto è privato: lo vedi solo tu e, in seguito,
 
 ## 7. Organizza una partita
 
-![Scelta del formato](../images/07-host-format.png)
+![Famiglie e immagini dei formati](../images/07-format-picker.png)
+![Il formato scelto](../images/07-host-format.png)
 
 Dalla scheda **Organizza**:
 
 - scegli il luogo, un titolo, una descrizione facoltativa e la lingua di gioco;
 - tocca **Data** e **Ora di inizio** per sceglierle dal calendario e dall'orologio del telefono; sono l'ora locale del luogo. Poi imposta la durata;
 - imposta i **giocatori in totale**, contando tutti al tavolo. **Gioco anch'io** è attivo di default e occupa un posto;
-- cerca il formato (per esempio "commander") e sceglilo. L'app chiede solo ciò che serve a quel formato, come il bracket Commander, chi porta i mazzi, i proxy o le buste per giocatore, e controlla che il numero di giocatori sia compatibile con i suoi tavoli.
+- scegli il formato: sfoglia le famiglie (**Popolari**, **Costruiti**, **Commander**, **Limited** e altre) o cercalo (per esempio "commander"), poi tocca la sua immagine. Ogni immagine è un'illustrazione di una carta di Magic, con il nome dell'artista. Il formato scelto compare in alto con la sua immagine e **Cambia formato**. L'app chiede solo ciò che serve a quel formato, come il bracket Commander, chi porta i mazzi, i proxy o le buste per giocatore, e controlla che il numero di giocatori sia compatibile con i suoi tavoli.
 
 La barra in basso mostra sempre i posti che resteranno liberi, accanto a **Crea bozza**. Toccalo per creare la partita. I formati che richiedono un formato base o dei modificatori non sono ancora disponibili.
 
