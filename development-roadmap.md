@@ -164,6 +164,8 @@ Depends on steps 1 through 5c.
 
 **Complete when:** critical defects are resolved, backup/ledger restore and rollback are rehearsed, moderation and the isolated demo are usable, and pilot users organize sessions without developer intervention. Store-access acceptance remains a release gate with recorded evidence.
 
+Progress (8 December 2026): visual design applied — dark theme on every screen (app #29), card-art format picker with 57 bundled, credited artworks and the Fan Content notice in Profile → About (app #30, #31); user guide screenshots refreshed. The rest of step 6 is open.
+
 ## Step 7 Release and iterate
 
 Depends on pilot results and launch readiness checks.

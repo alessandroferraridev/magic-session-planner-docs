@@ -59,7 +59,8 @@ If you refuse the location permission, the app explains how to turn it on: **Ope
 - **Notifications**: turn push notifications on or off for this device (see section 10).
 - **Blocked users**: the people you blocked (see section 12).
 - **Server status** shows whether the service is reachable.
-- **Delete account**, at the bottom, see section 12.
+- **Delete account**, see section 12.
+- **About**, at the bottom: the Fan Content notice and where the format pictures come from.
 
 Signing in again with the same account brings back the same profile.
 
@@ -73,14 +74,15 @@ The exact address is private in both cases: only you see it, and later the playe
 
 ## 7. Host a game
 
-![Choosing the format](../images/07-host-format.png)
+![Format families and pictures](../images/07-format-picker.png)
+![The chosen format](../images/07-host-format.png)
 
 From the **Host** tab:
 
 - choose the venue, a title, an optional description and the language of play;
 - tap **Date** and **Start time** to pick them on the phone's calendar and clock; they are the local time of the venue. Then set the duration;
 - set the **players in total**, counting everyone at the table. **I play too** is on by default and takes one of the seats;
-- search the format (for example "commander") and choose it. The app asks only what that format needs, such as the Commander bracket, who brings the decks, proxies or packs per player, and checks that the number of players fits its tables.
+- choose the format: browse the families (**Popular**, **Constructed**, **Commander**, **Limited** and more) or search it (for example "commander"), then tap its picture. Each picture is Magic card art, with the artist named on it. The chosen format appears at the top with its picture and **Change format**. The app asks only what that format needs, such as the Commander bracket, who brings the decks, proxies or packs per player, and checks that the number of players fits its tables.
 
 The bar at the bottom always shows the seats that will be open, next to **Create draft**. Tap it to create the game. Formats that need a base format or modifiers are not offered yet.
 
